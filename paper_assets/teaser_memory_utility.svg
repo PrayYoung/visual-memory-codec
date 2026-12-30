@@ -54,6 +54,6 @@
   <rect x="598" y="405" width="544" height="154" rx="18" fill="#fff7e8" stroke="#f2d39b" stroke-width="2"/>
   <text x="624" y="442" class="label">NOMINAL 8 KB PLATEAU CHECK</text>
   <text x="624" y="477" class="value">No latent advantage at the higher-rate arm</text>
-  <text x="624" y="506" class="body">Latent stays at 3.93 KB / 0.503 QA; WebP reaches 0.504 QA.</text>
+  <text x="624" y="506" class="body">Latent stays at 3,928 B / 0.503 QA; WebP reaches 0.504 QA.</text>
   <text x="624" y="536" class="small">Latent underfills the cap and plateaus; paired difference −0.002 [−0.024, +0.021]</text>
 </svg>

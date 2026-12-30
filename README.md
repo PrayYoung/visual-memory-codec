@@ -14,7 +14,7 @@
 
 ## The result at a glance
 
-![Teaser diagram: text, visual latent, hybrid, and WebP memories are compared at fixed storage budgets by downstream QA. At 4 KB latent is +0.034 QA over WebP; at 8 KB it plateaus at 3.93 KB while WebP reaches 0.504 QA.](paper_assets/teaser_memory_utility.svg)
+![Teaser diagram: text, visual latent, hybrid, and WebP memories are compared at fixed storage budgets by downstream QA. At 4 KB latent is +0.034 QA over WebP; at 8 KB it plateaus at 3,928 B (3.84 KiB) while WebP reaches 0.504 QA.](paper_assets/teaser_memory_utility.svg)
 
 *Visual summary. All representations are evaluated by downstream QA under
 stored-byte caps. The stated contrasts and actual rates are taken directly from
@@ -28,7 +28,7 @@ the frozen aggregate and paired-comparison tables.*
 > - At the nominal **4 KB** arm, visual latent memory exceeds WebP by **+0.034
 >   scene-QA** (paired 95% CI **[+0.009, +0.059]**) under the canonical evaluator.
 > - **Boundary:** the gain is evaluator-sensitive and disappears at 8 KB as the
->   latent representation plateaus at 3.93 KB.
+>   latent representation plateaus at 3,928 B (3.84 KiB).
 
 The frozen N=288 study compares text-only, visual-latent, hybrid, and
 rate-controlled WebP memories under exact per-image byte accounting.
@@ -72,7 +72,7 @@ measurable under one explicit, reproducible protocol.
 |:--|:--|
 | Benchmark | 288 GQA/Visual Genome images; 1,152 questions across six functional groups |
 | Memories | Text only, visual latent, hybrid, rate-controlled WebP; AVIF where feasible; unbudgeted raw-image oracle |
-| Nominal caps | 256 B, 512 B, 1 KB, 2 KB, 4 KB, and 8 KB—with actual stored-byte accounting |
+| Nominal caps | 256 B, 512 B, 1 KB, 2 KB, 4 KB, and 8 KB (powers of 1,024 B)—with actual stored-byte accounting |
 | Primary inference | 10,000-resample paired image bootstrap for method contrasts |
 | Manifest | SHA-256 `2cd66fcc014c97c51cb07e58407f9aa43e8f124bb59224146ed8b745a407f12e` |
 
