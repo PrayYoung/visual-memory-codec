@@ -1,0 +1,1401 @@
+{
+  "rows": [
+    {
+      "stream_id": "stream_00",
+      "method_name": "webp_per_frame",
+      "total_budget_bytes": 4096,
+      "stored_bytes": 4018,
+      "keyframes_stored": 32,
+      "needle_qa_accuracy": 0.6666666666666666,
+      "query_latency_ms": 15481.453097333238
+    },
+    {
+      "stream_id": "stream_00",
+      "method_name": "latent_dct_dedup",
+      "total_budget_bytes": 4096,
+      "stored_bytes": 4088,
+      "keyframes_stored": 5,
+      "needle_qa_accuracy": 1.0,
+      "query_latency_ms": 402.70914433282695
+    },
+    {
+      "stream_id": "stream_00",
+      "method_name": "soft_prefix_dedup",
+      "total_budget_bytes": 4096,
+      "stored_bytes": 4074,
+      "keyframes_stored": 5,
+      "needle_qa_accuracy": 0.0,
+      "query_latency_ms": 128.15488933301822
+    },
+    {
+      "stream_id": "stream_00",
+      "method_name": "webp_per_frame",
+      "total_budget_bytes": 8192,
+      "stored_bytes": 7728,
+      "keyframes_stored": 32,
+      "needle_qa_accuracy": 0.3333333333333333,
+      "query_latency_ms": 297.8571193334574
+    },
+    {
+      "stream_id": "stream_00",
+      "method_name": "latent_dct_dedup",
+      "total_budget_bytes": 8192,
+      "stored_bytes": 8178,
+      "keyframes_stored": 5,
+      "needle_qa_accuracy": 0.6666666666666666,
+      "query_latency_ms": 349.6463586667839
+    },
+    {
+      "stream_id": "stream_00",
+      "method_name": "soft_prefix_dedup",
+      "total_budget_bytes": 8192,
+      "stored_bytes": 7944,
+      "keyframes_stored": 5,
+      "needle_qa_accuracy": 0.3333333333333333,
+      "query_latency_ms": 125.68038566647981
+    },
+    {
+      "stream_id": "stream_00",
+      "method_name": "webp_per_frame",
+      "total_budget_bytes": 16384,
+      "stored_bytes": 15870,
+      "keyframes_stored": 32,
+      "needle_qa_accuracy": 1.0,
+      "query_latency_ms": 302.6042493335505
+    },
+    {
+      "stream_id": "stream_00",
+      "method_name": "latent_dct_dedup",
+      "total_budget_bytes": 16384,
+      "stored_bytes": 16201,
+      "keyframes_stored": 5,
+      "needle_qa_accuracy": 0.6666666666666666,
+      "query_latency_ms": 355.58385800019704
+    },
+    {
+      "stream_id": "stream_00",
+      "method_name": "soft_prefix_dedup",
+      "total_budget_bytes": 16384,
+      "stored_bytes": 16276,
+      "keyframes_stored": 5,
+      "needle_qa_accuracy": 0.3333333333333333,
+      "query_latency_ms": 144.87395699992098
+    },
+    {
+      "stream_id": "stream_01",
+      "method_name": "webp_per_frame",
+      "total_budget_bytes": 4096,
+      "stored_bytes": 4016,
+      "keyframes_stored": 32,
+      "needle_qa_accuracy": 0.0,
+      "query_latency_ms": 336.8037319999833
+    },
+    {
+      "stream_id": "stream_01",
+      "method_name": "latent_dct_dedup",
+      "total_budget_bytes": 4096,
+      "stored_bytes": 4092,
+      "keyframes_stored": 5,
+      "needle_qa_accuracy": 0.0,
+      "query_latency_ms": 359.11904200020217
+    },
+    {
+      "stream_id": "stream_01",
+      "method_name": "soft_prefix_dedup",
+      "total_budget_bytes": 4096,
+      "stored_bytes": 4078,
+      "keyframes_stored": 5,
+      "needle_qa_accuracy": 0.0,
+      "query_latency_ms": 123.1428396664948
+    },
+    {
+      "stream_id": "stream_01",
+      "method_name": "webp_per_frame",
+      "total_budget_bytes": 8192,
+      "stored_bytes": 7890,
+      "keyframes_stored": 32,
+      "needle_qa_accuracy": 0.0,
+      "query_latency_ms": 304.1364090001177
+    },
+    {
+      "stream_id": "stream_01",
+      "method_name": "latent_dct_dedup",
+      "total_budget_bytes": 8192,
+      "stored_bytes": 8176,
+      "keyframes_stored": 5,
+      "needle_qa_accuracy": 0.6666666666666666,
+      "query_latency_ms": 362.5909446670145
+    },
+    {
+      "stream_id": "stream_01",
+      "method_name": "soft_prefix_dedup",
+      "total_budget_bytes": 8192,
+      "stored_bytes": 7946,
+      "keyframes_stored": 5,
+      "needle_qa_accuracy": 0.3333333333333333,
+      "query_latency_ms": 132.31855766631875
+    },
+    {
+      "stream_id": "stream_01",
+      "method_name": "webp_per_frame",
+      "total_budget_bytes": 16384,
+      "stored_bytes": 15948,
+      "keyframes_stored": 32,
+      "needle_qa_accuracy": 0.3333333333333333,
+      "query_latency_ms": 301.15921766658477
+    },
+    {
+      "stream_id": "stream_01",
+      "method_name": "latent_dct_dedup",
+      "total_budget_bytes": 16384,
+      "stored_bytes": 16270,
+      "keyframes_stored": 5,
+      "needle_qa_accuracy": 0.3333333333333333,
+      "query_latency_ms": 356.89244099982415
+    },
+    {
+      "stream_id": "stream_01",
+      "method_name": "soft_prefix_dedup",
+      "total_budget_bytes": 16384,
+      "stored_bytes": 16276,
+      "keyframes_stored": 5,
+      "needle_qa_accuracy": 0.0,
+      "query_latency_ms": 142.14949633302845
+    },
+    {
+      "stream_id": "stream_02",
+      "method_name": "webp_per_frame",
+      "total_budget_bytes": 4096,
+      "stored_bytes": 3932,
+      "keyframes_stored": 32,
+      "needle_qa_accuracy": 0.0,
+      "query_latency_ms": 340.22187733323034
+    },
+    {
+      "stream_id": "stream_02",
+      "method_name": "latent_dct_dedup",
+      "total_budget_bytes": 4096,
+      "stored_bytes": 4090,
+      "keyframes_stored": 5,
+      "needle_qa_accuracy": 0.3333333333333333,
+      "query_latency_ms": 366.3375010000891
+    },
+    {
+      "stream_id": "stream_02",
+      "method_name": "soft_prefix_dedup",
+      "total_budget_bytes": 4096,
+      "stored_bytes": 4072,
+      "keyframes_stored": 5,
+      "needle_qa_accuracy": 0.0,
+      "query_latency_ms": 124.45182366658021
+    },
+    {
+      "stream_id": "stream_02",
+      "method_name": "webp_per_frame",
+      "total_budget_bytes": 8192,
+      "stored_bytes": 7790,
+      "keyframes_stored": 32,
+      "needle_qa_accuracy": 0.3333333333333333,
+      "query_latency_ms": 306.6820339997018
+    },
+    {
+      "stream_id": "stream_02",
+      "method_name": "latent_dct_dedup",
+      "total_budget_bytes": 8192,
+      "stored_bytes": 8178,
+      "keyframes_stored": 5,
+      "needle_qa_accuracy": 0.3333333333333333,
+      "query_latency_ms": 363.97651066696807
+    },
+    {
+      "stream_id": "stream_02",
+      "method_name": "soft_prefix_dedup",
+      "total_budget_bytes": 8192,
+      "stored_bytes": 7938,
+      "keyframes_stored": 5,
+      "needle_qa_accuracy": 0.0,
+      "query_latency_ms": 126.35314900004839
+    },
+    {
+      "stream_id": "stream_02",
+      "method_name": "webp_per_frame",
+      "total_budget_bytes": 16384,
+      "stored_bytes": 15848,
+      "keyframes_stored": 32,
+      "needle_qa_accuracy": 0.0,
+      "query_latency_ms": 312.0950396663223
+    },
+    {
+      "stream_id": "stream_02",
+      "method_name": "latent_dct_dedup",
+      "total_budget_bytes": 16384,
+      "stored_bytes": 16297,
+      "keyframes_stored": 5,
+      "needle_qa_accuracy": 0.3333333333333333,
+      "query_latency_ms": 379.6094853332761
+    },
+    {
+      "stream_id": "stream_02",
+      "method_name": "soft_prefix_dedup",
+      "total_budget_bytes": 16384,
+      "stored_bytes": 16268,
+      "keyframes_stored": 5,
+      "needle_qa_accuracy": 0.0,
+      "query_latency_ms": 208.11063366666835
+    },
+    {
+      "stream_id": "stream_03",
+      "method_name": "webp_per_frame",
+      "total_budget_bytes": 4096,
+      "stored_bytes": 3964,
+      "keyframes_stored": 32,
+      "needle_qa_accuracy": 0.0,
+      "query_latency_ms": 329.4558683325401
+    },
+    {
+      "stream_id": "stream_03",
+      "method_name": "latent_dct_dedup",
+      "total_budget_bytes": 4096,
+      "stored_bytes": 4094,
+      "keyframes_stored": 6,
+      "needle_qa_accuracy": 0.3333333333333333,
+      "query_latency_ms": 371.58579133271513
+    },
+    {
+      "stream_id": "stream_03",
+      "method_name": "soft_prefix_dedup",
+      "total_budget_bytes": 4096,
+      "stored_bytes": 3838,
+      "keyframes_stored": 6,
+      "needle_qa_accuracy": 0.0,
+      "query_latency_ms": 121.55280499973742
+    },
+    {
+      "stream_id": "stream_03",
+      "method_name": "webp_per_frame",
+      "total_budget_bytes": 8192,
+      "stored_bytes": 7886,
+      "keyframes_stored": 32,
+      "needle_qa_accuracy": 0.3333333333333333,
+      "query_latency_ms": 306.40749366709014
+    },
+    {
+      "stream_id": "stream_03",
+      "method_name": "latent_dct_dedup",
+      "total_budget_bytes": 8192,
+      "stored_bytes": 8180,
+      "keyframes_stored": 6,
+      "needle_qa_accuracy": 0.3333333333333333,
+      "query_latency_ms": 369.10098900019267
+    },
+    {
+      "stream_id": "stream_03",
+      "method_name": "soft_prefix_dedup",
+      "total_budget_bytes": 8192,
+      "stored_bytes": 8148,
+      "keyframes_stored": 6,
+      "needle_qa_accuracy": 0.0,
+      "query_latency_ms": 143.95526066800812
+    },
+    {
+      "stream_id": "stream_03",
+      "method_name": "webp_per_frame",
+      "total_budget_bytes": 16384,
+      "stored_bytes": 15666,
+      "keyframes_stored": 32,
+      "needle_qa_accuracy": 0.0,
+      "query_latency_ms": 317.2287563338614
+    },
+    {
+      "stream_id": "stream_03",
+      "method_name": "latent_dct_dedup",
+      "total_budget_bytes": 16384,
+      "stored_bytes": 16328,
+      "keyframes_stored": 6,
+      "needle_qa_accuracy": 0.3333333333333333,
+      "query_latency_ms": 444.8339919999853
+    },
+    {
+      "stream_id": "stream_03",
+      "method_name": "soft_prefix_dedup",
+      "total_budget_bytes": 16384,
+      "stored_bytes": 15832,
+      "keyframes_stored": 6,
+      "needle_qa_accuracy": 0.0,
+      "query_latency_ms": 140.04908533327884
+    },
+    {
+      "stream_id": "stream_04",
+      "method_name": "webp_per_frame",
+      "total_budget_bytes": 4096,
+      "stored_bytes": 3994,
+      "keyframes_stored": 32,
+      "needle_qa_accuracy": 0.3333333333333333,
+      "query_latency_ms": 339.48077899913187
+    },
+    {
+      "stream_id": "stream_04",
+      "method_name": "latent_dct_dedup",
+      "total_budget_bytes": 4096,
+      "stored_bytes": 4092,
+      "keyframes_stored": 6,
+      "needle_qa_accuracy": 0.0,
+      "query_latency_ms": 357.01972766704176
+    },
+    {
+      "stream_id": "stream_04",
+      "method_name": "soft_prefix_dedup",
+      "total_budget_bytes": 4096,
+      "stored_bytes": 3828,
+      "keyframes_stored": 6,
+      "needle_qa_accuracy": 0.3333333333333333,
+      "query_latency_ms": 126.00971733324211
+    },
+    {
+      "stream_id": "stream_04",
+      "method_name": "webp_per_frame",
+      "total_budget_bytes": 8192,
+      "stored_bytes": 7836,
+      "keyframes_stored": 32,
+      "needle_qa_accuracy": 0.3333333333333333,
+      "query_latency_ms": 307.199625333548
+    },
+    {
+      "stream_id": "stream_04",
+      "method_name": "latent_dct_dedup",
+      "total_budget_bytes": 8192,
+      "stored_bytes": 8180,
+      "keyframes_stored": 6,
+      "needle_qa_accuracy": 1.0,
+      "query_latency_ms": 365.5907473330444
+    },
+    {
+      "stream_id": "stream_04",
+      "method_name": "soft_prefix_dedup",
+      "total_budget_bytes": 8192,
+      "stored_bytes": 8142,
+      "keyframes_stored": 6,
+      "needle_qa_accuracy": 0.3333333333333333,
+      "query_latency_ms": 141.8194900003679
+    },
+    {
+      "stream_id": "stream_04",
+      "method_name": "webp_per_frame",
+      "total_budget_bytes": 16384,
+      "stored_bytes": 15802,
+      "keyframes_stored": 32,
+      "needle_qa_accuracy": 0.6666666666666666,
+      "query_latency_ms": 345.59308833377145
+    },
+    {
+      "stream_id": "stream_04",
+      "method_name": "latent_dct_dedup",
+      "total_budget_bytes": 16384,
+      "stored_bytes": 16295,
+      "keyframes_stored": 6,
+      "needle_qa_accuracy": 1.0,
+      "query_latency_ms": 401.82400799979706
+    },
+    {
+      "stream_id": "stream_04",
+      "method_name": "soft_prefix_dedup",
+      "total_budget_bytes": 16384,
+      "stored_bytes": 15836,
+      "keyframes_stored": 6,
+      "needle_qa_accuracy": 0.6666666666666666,
+      "query_latency_ms": 148.0183716666943
+    },
+    {
+      "stream_id": "stream_05",
+      "method_name": "webp_per_frame",
+      "total_budget_bytes": 4096,
+      "stored_bytes": 3910,
+      "keyframes_stored": 32,
+      "needle_qa_accuracy": 0.3333333333333333,
+      "query_latency_ms": 337.5578516661335
+    },
+    {
+      "stream_id": "stream_05",
+      "method_name": "latent_dct_dedup",
+      "total_budget_bytes": 4096,
+      "stored_bytes": 4090,
+      "keyframes_stored": 5,
+      "needle_qa_accuracy": 0.0,
+      "query_latency_ms": 405.6563209996966
+    },
+    {
+      "stream_id": "stream_05",
+      "method_name": "soft_prefix_dedup",
+      "total_budget_bytes": 4096,
+      "stored_bytes": 4078,
+      "keyframes_stored": 5,
+      "needle_qa_accuracy": 0.3333333333333333,
+      "query_latency_ms": 134.15018333277354
+    },
+    {
+      "stream_id": "stream_05",
+      "method_name": "webp_per_frame",
+      "total_budget_bytes": 8192,
+      "stored_bytes": 7820,
+      "keyframes_stored": 32,
+      "needle_qa_accuracy": 0.0,
+      "query_latency_ms": 299.60672966687224
+    },
+    {
+      "stream_id": "stream_05",
+      "method_name": "latent_dct_dedup",
+      "total_budget_bytes": 8192,
+      "stored_bytes": 8180,
+      "keyframes_stored": 5,
+      "needle_qa_accuracy": 0.3333333333333333,
+      "query_latency_ms": 359.5176733336605
+    },
+    {
+      "stream_id": "stream_05",
+      "method_name": "soft_prefix_dedup",
+      "total_budget_bytes": 8192,
+      "stored_bytes": 7952,
+      "keyframes_stored": 5,
+      "needle_qa_accuracy": 0.0,
+      "query_latency_ms": 126.21055999989039
+    },
+    {
+      "stream_id": "stream_05",
+      "method_name": "webp_per_frame",
+      "total_budget_bytes": 16384,
+      "stored_bytes": 15820,
+      "keyframes_stored": 32,
+      "needle_qa_accuracy": 0.3333333333333333,
+      "query_latency_ms": 303.39130333292513
+    },
+    {
+      "stream_id": "stream_05",
+      "method_name": "latent_dct_dedup",
+      "total_budget_bytes": 16384,
+      "stored_bytes": 16243,
+      "keyframes_stored": 5,
+      "needle_qa_accuracy": 0.3333333333333333,
+      "query_latency_ms": 401.65963966683194
+    },
+    {
+      "stream_id": "stream_05",
+      "method_name": "soft_prefix_dedup",
+      "total_budget_bytes": 16384,
+      "stored_bytes": 16272,
+      "keyframes_stored": 5,
+      "needle_qa_accuracy": 0.3333333333333333,
+      "query_latency_ms": 203.55878066705677
+    },
+    {
+      "stream_id": "stream_06",
+      "method_name": "webp_per_frame",
+      "total_budget_bytes": 4096,
+      "stored_bytes": 3988,
+      "keyframes_stored": 32,
+      "needle_qa_accuracy": 0.0,
+      "query_latency_ms": 345.466674001121
+    },
+    {
+      "stream_id": "stream_06",
+      "method_name": "latent_dct_dedup",
+      "total_budget_bytes": 4096,
+      "stored_bytes": 4092,
+      "keyframes_stored": 5,
+      "needle_qa_accuracy": 0.6666666666666666,
+      "query_latency_ms": 358.0126856662294
+    },
+    {
+      "stream_id": "stream_06",
+      "method_name": "soft_prefix_dedup",
+      "total_budget_bytes": 4096,
+      "stored_bytes": 4074,
+      "keyframes_stored": 5,
+      "needle_qa_accuracy": 0.6666666666666666,
+      "query_latency_ms": 122.06711899974228
+    },
+    {
+      "stream_id": "stream_06",
+      "method_name": "webp_per_frame",
+      "total_budget_bytes": 8192,
+      "stored_bytes": 7798,
+      "keyframes_stored": 32,
+      "needle_qa_accuracy": 0.3333333333333333,
+      "query_latency_ms": 302.7751893326543
+    },
+    {
+      "stream_id": "stream_06",
+      "method_name": "latent_dct_dedup",
+      "total_budget_bytes": 8192,
+      "stored_bytes": 8177,
+      "keyframes_stored": 5,
+      "needle_qa_accuracy": 1.0,
+      "query_latency_ms": 357.76990366684913
+    },
+    {
+      "stream_id": "stream_06",
+      "method_name": "soft_prefix_dedup",
+      "total_budget_bytes": 8192,
+      "stored_bytes": 7948,
+      "keyframes_stored": 5,
+      "needle_qa_accuracy": 0.6666666666666666,
+      "query_latency_ms": 133.2716739998432
+    },
+    {
+      "stream_id": "stream_06",
+      "method_name": "webp_per_frame",
+      "total_budget_bytes": 16384,
+      "stored_bytes": 15830,
+      "keyframes_stored": 32,
+      "needle_qa_accuracy": 0.3333333333333333,
+      "query_latency_ms": 296.6266460001255
+    },
+    {
+      "stream_id": "stream_06",
+      "method_name": "latent_dct_dedup",
+      "total_budget_bytes": 16384,
+      "stored_bytes": 16261,
+      "keyframes_stored": 5,
+      "needle_qa_accuracy": 1.0,
+      "query_latency_ms": 354.0083080000234
+    },
+    {
+      "stream_id": "stream_06",
+      "method_name": "soft_prefix_dedup",
+      "total_budget_bytes": 16384,
+      "stored_bytes": 16278,
+      "keyframes_stored": 5,
+      "needle_qa_accuracy": 1.0,
+      "query_latency_ms": 152.43527133316093
+    },
+    {
+      "stream_id": "stream_07",
+      "method_name": "webp_per_frame",
+      "total_budget_bytes": 4096,
+      "stored_bytes": 3986,
+      "keyframes_stored": 32,
+      "needle_qa_accuracy": 0.0,
+      "query_latency_ms": 355.1105700001547
+    },
+    {
+      "stream_id": "stream_07",
+      "method_name": "latent_dct_dedup",
+      "total_budget_bytes": 4096,
+      "stored_bytes": 4092,
+      "keyframes_stored": 5,
+      "needle_qa_accuracy": 0.0,
+      "query_latency_ms": 389.31903566663095
+    },
+    {
+      "stream_id": "stream_07",
+      "method_name": "soft_prefix_dedup",
+      "total_budget_bytes": 4096,
+      "stored_bytes": 4070,
+      "keyframes_stored": 5,
+      "needle_qa_accuracy": 0.0,
+      "query_latency_ms": 122.96779366746098
+    },
+    {
+      "stream_id": "stream_07",
+      "method_name": "webp_per_frame",
+      "total_budget_bytes": 8192,
+      "stored_bytes": 7916,
+      "keyframes_stored": 32,
+      "needle_qa_accuracy": 0.0,
+      "query_latency_ms": 302.430287999717
+    },
+    {
+      "stream_id": "stream_07",
+      "method_name": "latent_dct_dedup",
+      "total_budget_bytes": 8192,
+      "stored_bytes": 8174,
+      "keyframes_stored": 5,
+      "needle_qa_accuracy": 0.0,
+      "query_latency_ms": 421.62155566681275
+    },
+    {
+      "stream_id": "stream_07",
+      "method_name": "soft_prefix_dedup",
+      "total_budget_bytes": 8192,
+      "stored_bytes": 7946,
+      "keyframes_stored": 5,
+      "needle_qa_accuracy": 0.0,
+      "query_latency_ms": 199.11192399983216
+    },
+    {
+      "stream_id": "stream_07",
+      "method_name": "webp_per_frame",
+      "total_budget_bytes": 16384,
+      "stored_bytes": 15714,
+      "keyframes_stored": 32,
+      "needle_qa_accuracy": 0.0,
+      "query_latency_ms": 348.30053600065486
+    },
+    {
+      "stream_id": "stream_07",
+      "method_name": "latent_dct_dedup",
+      "total_budget_bytes": 16384,
+      "stored_bytes": 16187,
+      "keyframes_stored": 5,
+      "needle_qa_accuracy": 0.0,
+      "query_latency_ms": 399.45486633344746
+    },
+    {
+      "stream_id": "stream_07",
+      "method_name": "soft_prefix_dedup",
+      "total_budget_bytes": 16384,
+      "stored_bytes": 16268,
+      "keyframes_stored": 5,
+      "needle_qa_accuracy": 0.0,
+      "query_latency_ms": 148.4630806668671
+    },
+    {
+      "stream_id": "stream_08",
+      "method_name": "webp_per_frame",
+      "total_budget_bytes": 4096,
+      "stored_bytes": 3958,
+      "keyframes_stored": 32,
+      "needle_qa_accuracy": 1.0,
+      "query_latency_ms": 361.9116066662779
+    },
+    {
+      "stream_id": "stream_08",
+      "method_name": "latent_dct_dedup",
+      "total_budget_bytes": 4096,
+      "stored_bytes": 4092,
+      "keyframes_stored": 5,
+      "needle_qa_accuracy": 0.6666666666666666,
+      "query_latency_ms": 405.97222333356814
+    },
+    {
+      "stream_id": "stream_08",
+      "method_name": "soft_prefix_dedup",
+      "total_budget_bytes": 4096,
+      "stored_bytes": 4068,
+      "keyframes_stored": 5,
+      "needle_qa_accuracy": 0.3333333333333333,
+      "query_latency_ms": 118.6246076667885
+    },
+    {
+      "stream_id": "stream_08",
+      "method_name": "webp_per_frame",
+      "total_budget_bytes": 8192,
+      "stored_bytes": 7726,
+      "keyframes_stored": 32,
+      "needle_qa_accuracy": 0.6666666666666666,
+      "query_latency_ms": 308.06063066665956
+    },
+    {
+      "stream_id": "stream_08",
+      "method_name": "latent_dct_dedup",
+      "total_budget_bytes": 8192,
+      "stored_bytes": 8172,
+      "keyframes_stored": 5,
+      "needle_qa_accuracy": 0.3333333333333333,
+      "query_latency_ms": 379.99734300016524
+    },
+    {
+      "stream_id": "stream_08",
+      "method_name": "soft_prefix_dedup",
+      "total_budget_bytes": 8192,
+      "stored_bytes": 7942,
+      "keyframes_stored": 5,
+      "needle_qa_accuracy": 0.3333333333333333,
+      "query_latency_ms": 138.25528066748424
+    },
+    {
+      "stream_id": "stream_08",
+      "method_name": "webp_per_frame",
+      "total_budget_bytes": 16384,
+      "stored_bytes": 15636,
+      "keyframes_stored": 32,
+      "needle_qa_accuracy": 1.0,
+      "query_latency_ms": 350.99889633359754
+    },
+    {
+      "stream_id": "stream_08",
+      "method_name": "latent_dct_dedup",
+      "total_budget_bytes": 16384,
+      "stored_bytes": 16239,
+      "keyframes_stored": 5,
+      "needle_qa_accuracy": 0.3333333333333333,
+      "query_latency_ms": 422.0916220001527
+    },
+    {
+      "stream_id": "stream_08",
+      "method_name": "soft_prefix_dedup",
+      "total_budget_bytes": 16384,
+      "stored_bytes": 16272,
+      "keyframes_stored": 5,
+      "needle_qa_accuracy": 0.3333333333333333,
+      "query_latency_ms": 148.946318333401
+    },
+    {
+      "stream_id": "stream_09",
+      "method_name": "webp_per_frame",
+      "total_budget_bytes": 4096,
+      "stored_bytes": 4016,
+      "keyframes_stored": 32,
+      "needle_qa_accuracy": 0.0,
+      "query_latency_ms": 322.3947986662097
+    },
+    {
+      "stream_id": "stream_09",
+      "method_name": "latent_dct_dedup",
+      "total_budget_bytes": 4096,
+      "stored_bytes": 4090,
+      "keyframes_stored": 5,
+      "needle_qa_accuracy": 0.3333333333333333,
+      "query_latency_ms": 397.9270140001366
+    },
+    {
+      "stream_id": "stream_09",
+      "method_name": "soft_prefix_dedup",
+      "total_budget_bytes": 4096,
+      "stored_bytes": 4064,
+      "keyframes_stored": 5,
+      "needle_qa_accuracy": 0.0,
+      "query_latency_ms": 121.93290333319358
+    },
+    {
+      "stream_id": "stream_09",
+      "method_name": "webp_per_frame",
+      "total_budget_bytes": 8192,
+      "stored_bytes": 7834,
+      "keyframes_stored": 32,
+      "needle_qa_accuracy": 0.0,
+      "query_latency_ms": 297.3592796667314
+    },
+    {
+      "stream_id": "stream_09",
+      "method_name": "latent_dct_dedup",
+      "total_budget_bytes": 8192,
+      "stored_bytes": 8172,
+      "keyframes_stored": 5,
+      "needle_qa_accuracy": 0.0,
+      "query_latency_ms": 362.35348600045353
+    },
+    {
+      "stream_id": "stream_09",
+      "method_name": "soft_prefix_dedup",
+      "total_budget_bytes": 8192,
+      "stored_bytes": 7944,
+      "keyframes_stored": 5,
+      "needle_qa_accuracy": 0.0,
+      "query_latency_ms": 126.55298566702793
+    },
+    {
+      "stream_id": "stream_09",
+      "method_name": "webp_per_frame",
+      "total_budget_bytes": 16384,
+      "stored_bytes": 15896,
+      "keyframes_stored": 32,
+      "needle_qa_accuracy": 0.0,
+      "query_latency_ms": 308.62022066685313
+    },
+    {
+      "stream_id": "stream_09",
+      "method_name": "latent_dct_dedup",
+      "total_budget_bytes": 16384,
+      "stored_bytes": 16259,
+      "keyframes_stored": 5,
+      "needle_qa_accuracy": 0.0,
+      "query_latency_ms": 395.7614336662421
+    },
+    {
+      "stream_id": "stream_09",
+      "method_name": "soft_prefix_dedup",
+      "total_budget_bytes": 16384,
+      "stored_bytes": 16266,
+      "keyframes_stored": 5,
+      "needle_qa_accuracy": 0.0,
+      "query_latency_ms": 202.50481699986267
+    },
+    {
+      "stream_id": "stream_10",
+      "method_name": "webp_per_frame",
+      "total_budget_bytes": 4096,
+      "stored_bytes": 4014,
+      "keyframes_stored": 32,
+      "needle_qa_accuracy": 0.6666666666666666,
+      "query_latency_ms": 335.8558756669178
+    },
+    {
+      "stream_id": "stream_10",
+      "method_name": "latent_dct_dedup",
+      "total_budget_bytes": 4096,
+      "stored_bytes": 4094,
+      "keyframes_stored": 5,
+      "needle_qa_accuracy": 0.6666666666666666,
+      "query_latency_ms": 359.8461770003875
+    },
+    {
+      "stream_id": "stream_10",
+      "method_name": "soft_prefix_dedup",
+      "total_budget_bytes": 4096,
+      "stored_bytes": 4068,
+      "keyframes_stored": 5,
+      "needle_qa_accuracy": 0.6666666666666666,
+      "query_latency_ms": 208.4792996665783
+    },
+    {
+      "stream_id": "stream_10",
+      "method_name": "webp_per_frame",
+      "total_budget_bytes": 8192,
+      "stored_bytes": 7912,
+      "keyframes_stored": 32,
+      "needle_qa_accuracy": 0.6666666666666666,
+      "query_latency_ms": 317.56675233373244
+    },
+    {
+      "stream_id": "stream_10",
+      "method_name": "latent_dct_dedup",
+      "total_budget_bytes": 8192,
+      "stored_bytes": 8160,
+      "keyframes_stored": 5,
+      "needle_qa_accuracy": 1.0,
+      "query_latency_ms": 364.9675569995452
+    },
+    {
+      "stream_id": "stream_10",
+      "method_name": "soft_prefix_dedup",
+      "total_budget_bytes": 8192,
+      "stored_bytes": 7946,
+      "keyframes_stored": 5,
+      "needle_qa_accuracy": 0.6666666666666666,
+      "query_latency_ms": 127.06406066657412
+    },
+    {
+      "stream_id": "stream_10",
+      "method_name": "webp_per_frame",
+      "total_budget_bytes": 16384,
+      "stored_bytes": 15794,
+      "keyframes_stored": 32,
+      "needle_qa_accuracy": 0.6666666666666666,
+      "query_latency_ms": 323.6359693328268
+    },
+    {
+      "stream_id": "stream_10",
+      "method_name": "latent_dct_dedup",
+      "total_budget_bytes": 16384,
+      "stored_bytes": 16205,
+      "keyframes_stored": 5,
+      "needle_qa_accuracy": 0.6666666666666666,
+      "query_latency_ms": 360.6411663331528
+    },
+    {
+      "stream_id": "stream_10",
+      "method_name": "soft_prefix_dedup",
+      "total_budget_bytes": 16384,
+      "stored_bytes": 16266,
+      "keyframes_stored": 5,
+      "needle_qa_accuracy": 0.6666666666666666,
+      "query_latency_ms": 149.92428966737256
+    },
+    {
+      "stream_id": "stream_11",
+      "method_name": "webp_per_frame",
+      "total_budget_bytes": 4096,
+      "stored_bytes": 4016,
+      "keyframes_stored": 32,
+      "needle_qa_accuracy": 0.3333333333333333,
+      "query_latency_ms": 352.2153880003316
+    },
+    {
+      "stream_id": "stream_11",
+      "method_name": "latent_dct_dedup",
+      "total_budget_bytes": 4096,
+      "stored_bytes": 4094,
+      "keyframes_stored": 5,
+      "needle_qa_accuracy": 0.0,
+      "query_latency_ms": 355.9212849989611
+    },
+    {
+      "stream_id": "stream_11",
+      "method_name": "soft_prefix_dedup",
+      "total_budget_bytes": 4096,
+      "stored_bytes": 4070,
+      "keyframes_stored": 5,
+      "needle_qa_accuracy": 0.0,
+      "query_latency_ms": 123.63916166638471
+    },
+    {
+      "stream_id": "stream_11",
+      "method_name": "webp_per_frame",
+      "total_budget_bytes": 8192,
+      "stored_bytes": 7864,
+      "keyframes_stored": 32,
+      "needle_qa_accuracy": 0.3333333333333333,
+      "query_latency_ms": 316.55612400027167
+    },
+    {
+      "stream_id": "stream_11",
+      "method_name": "latent_dct_dedup",
+      "total_budget_bytes": 8192,
+      "stored_bytes": 8176,
+      "keyframes_stored": 5,
+      "needle_qa_accuracy": 1.0,
+      "query_latency_ms": 377.56993833378755
+    },
+    {
+      "stream_id": "stream_11",
+      "method_name": "soft_prefix_dedup",
+      "total_budget_bytes": 8192,
+      "stored_bytes": 7948,
+      "keyframes_stored": 5,
+      "needle_qa_accuracy": 0.0,
+      "query_latency_ms": 127.69504333300574
+    },
+    {
+      "stream_id": "stream_11",
+      "method_name": "webp_per_frame",
+      "total_budget_bytes": 16384,
+      "stored_bytes": 15866,
+      "keyframes_stored": 32,
+      "needle_qa_accuracy": 0.6666666666666666,
+      "query_latency_ms": 303.83885833362
+    },
+    {
+      "stream_id": "stream_11",
+      "method_name": "latent_dct_dedup",
+      "total_budget_bytes": 16384,
+      "stored_bytes": 16259,
+      "keyframes_stored": 5,
+      "needle_qa_accuracy": 0.6666666666666666,
+      "query_latency_ms": 359.7003023339009
+    },
+    {
+      "stream_id": "stream_11",
+      "method_name": "soft_prefix_dedup",
+      "total_budget_bytes": 16384,
+      "stored_bytes": 16272,
+      "keyframes_stored": 5,
+      "needle_qa_accuracy": 0.0,
+      "query_latency_ms": 143.13620333329405
+    },
+    {
+      "stream_id": "stream_12",
+      "method_name": "webp_per_frame",
+      "total_budget_bytes": 4096,
+      "stored_bytes": 3994,
+      "keyframes_stored": 32,
+      "needle_qa_accuracy": 0.6666666666666666,
+      "query_latency_ms": 386.8084136665857
+    },
+    {
+      "stream_id": "stream_12",
+      "method_name": "latent_dct_dedup",
+      "total_budget_bytes": 4096,
+      "stored_bytes": 4090,
+      "keyframes_stored": 5,
+      "needle_qa_accuracy": 0.6666666666666666,
+      "query_latency_ms": 361.2795143344556
+    },
+    {
+      "stream_id": "stream_12",
+      "method_name": "soft_prefix_dedup",
+      "total_budget_bytes": 4096,
+      "stored_bytes": 4072,
+      "keyframes_stored": 5,
+      "needle_qa_accuracy": 0.6666666666666666,
+      "query_latency_ms": 115.85386866621168
+    },
+    {
+      "stream_id": "stream_12",
+      "method_name": "webp_per_frame",
+      "total_budget_bytes": 8192,
+      "stored_bytes": 7784,
+      "keyframes_stored": 32,
+      "needle_qa_accuracy": 0.6666666666666666,
+      "query_latency_ms": 317.17257666665927
+    },
+    {
+      "stream_id": "stream_12",
+      "method_name": "latent_dct_dedup",
+      "total_budget_bytes": 8192,
+      "stored_bytes": 8181,
+      "keyframes_stored": 5,
+      "needle_qa_accuracy": 0.6666666666666666,
+      "query_latency_ms": 398.84784966731485
+    },
+    {
+      "stream_id": "stream_12",
+      "method_name": "soft_prefix_dedup",
+      "total_budget_bytes": 8192,
+      "stored_bytes": 7944,
+      "keyframes_stored": 5,
+      "needle_qa_accuracy": 0.6666666666666666,
+      "query_latency_ms": 189.3233216663551
+    },
+    {
+      "stream_id": "stream_12",
+      "method_name": "webp_per_frame",
+      "total_budget_bytes": 16384,
+      "stored_bytes": 15510,
+      "keyframes_stored": 32,
+      "needle_qa_accuracy": 1.0,
+      "query_latency_ms": 351.8689493327353
+    },
+    {
+      "stream_id": "stream_12",
+      "method_name": "latent_dct_dedup",
+      "total_budget_bytes": 16384,
+      "stored_bytes": 16259,
+      "keyframes_stored": 5,
+      "needle_qa_accuracy": 0.6666666666666666,
+      "query_latency_ms": 360.03762866615335
+    },
+    {
+      "stream_id": "stream_12",
+      "method_name": "soft_prefix_dedup",
+      "total_budget_bytes": 16384,
+      "stored_bytes": 16270,
+      "keyframes_stored": 5,
+      "needle_qa_accuracy": 1.0,
+      "query_latency_ms": 154.53282099952048
+    },
+    {
+      "stream_id": "stream_13",
+      "method_name": "webp_per_frame",
+      "total_budget_bytes": 4096,
+      "stored_bytes": 4020,
+      "keyframes_stored": 32,
+      "needle_qa_accuracy": 0.0,
+      "query_latency_ms": 358.22217066682543
+    },
+    {
+      "stream_id": "stream_13",
+      "method_name": "latent_dct_dedup",
+      "total_budget_bytes": 4096,
+      "stored_bytes": 4092,
+      "keyframes_stored": 5,
+      "needle_qa_accuracy": 0.3333333333333333,
+      "query_latency_ms": 373.2311763336232
+    },
+    {
+      "stream_id": "stream_13",
+      "method_name": "soft_prefix_dedup",
+      "total_budget_bytes": 4096,
+      "stored_bytes": 4068,
+      "keyframes_stored": 5,
+      "needle_qa_accuracy": 0.3333333333333333,
+      "query_latency_ms": 126.17426600021038
+    },
+    {
+      "stream_id": "stream_13",
+      "method_name": "webp_per_frame",
+      "total_budget_bytes": 8192,
+      "stored_bytes": 7822,
+      "keyframes_stored": 32,
+      "needle_qa_accuracy": 0.0,
+      "query_latency_ms": 304.1544986669275
+    },
+    {
+      "stream_id": "stream_13",
+      "method_name": "latent_dct_dedup",
+      "total_budget_bytes": 8192,
+      "stored_bytes": 8178,
+      "keyframes_stored": 5,
+      "needle_qa_accuracy": 0.0,
+      "query_latency_ms": 398.4003369999603
+    },
+    {
+      "stream_id": "stream_13",
+      "method_name": "soft_prefix_dedup",
+      "total_budget_bytes": 8192,
+      "stored_bytes": 7946,
+      "keyframes_stored": 5,
+      "needle_qa_accuracy": 0.3333333333333333,
+      "query_latency_ms": 193.21818899940504
+    },
+    {
+      "stream_id": "stream_13",
+      "method_name": "webp_per_frame",
+      "total_budget_bytes": 16384,
+      "stored_bytes": 15712,
+      "keyframes_stored": 32,
+      "needle_qa_accuracy": 0.3333333333333333,
+      "query_latency_ms": 351.2076896658982
+    },
+    {
+      "stream_id": "stream_13",
+      "method_name": "latent_dct_dedup",
+      "total_budget_bytes": 16384,
+      "stored_bytes": 16221,
+      "keyframes_stored": 5,
+      "needle_qa_accuracy": 0.0,
+      "query_latency_ms": 379.4599066671556
+    },
+    {
+      "stream_id": "stream_13",
+      "method_name": "soft_prefix_dedup",
+      "total_budget_bytes": 16384,
+      "stored_bytes": 16270,
+      "keyframes_stored": 5,
+      "needle_qa_accuracy": 0.3333333333333333,
+      "query_latency_ms": 151.5529686669955
+    },
+    {
+      "stream_id": "stream_14",
+      "method_name": "webp_per_frame",
+      "total_budget_bytes": 4096,
+      "stored_bytes": 3956,
+      "keyframes_stored": 32,
+      "needle_qa_accuracy": 0.0,
+      "query_latency_ms": 329.3849196670635
+    },
+    {
+      "stream_id": "stream_14",
+      "method_name": "latent_dct_dedup",
+      "total_budget_bytes": 4096,
+      "stored_bytes": 4092,
+      "keyframes_stored": 5,
+      "needle_qa_accuracy": 0.3333333333333333,
+      "query_latency_ms": 358.39924200020806
+    },
+    {
+      "stream_id": "stream_14",
+      "method_name": "soft_prefix_dedup",
+      "total_budget_bytes": 4096,
+      "stored_bytes": 4074,
+      "keyframes_stored": 5,
+      "needle_qa_accuracy": 0.0,
+      "query_latency_ms": 124.5484143334276
+    },
+    {
+      "stream_id": "stream_14",
+      "method_name": "webp_per_frame",
+      "total_budget_bytes": 8192,
+      "stored_bytes": 7820,
+      "keyframes_stored": 32,
+      "needle_qa_accuracy": 0.0,
+      "query_latency_ms": 299.9341566671016
+    },
+    {
+      "stream_id": "stream_14",
+      "method_name": "latent_dct_dedup",
+      "total_budget_bytes": 8192,
+      "stored_bytes": 8174,
+      "keyframes_stored": 5,
+      "needle_qa_accuracy": 0.3333333333333333,
+      "query_latency_ms": 359.64130233393615
+    },
+    {
+      "stream_id": "stream_14",
+      "method_name": "soft_prefix_dedup",
+      "total_budget_bytes": 8192,
+      "stored_bytes": 7946,
+      "keyframes_stored": 5,
+      "needle_qa_accuracy": 0.0,
+      "query_latency_ms": 131.15254833307213
+    },
+    {
+      "stream_id": "stream_14",
+      "method_name": "webp_per_frame",
+      "total_budget_bytes": 16384,
+      "stored_bytes": 15550,
+      "keyframes_stored": 32,
+      "needle_qa_accuracy": 0.0,
+      "query_latency_ms": 303.20729899964743
+    },
+    {
+      "stream_id": "stream_14",
+      "method_name": "latent_dct_dedup",
+      "total_budget_bytes": 16384,
+      "stored_bytes": 16209,
+      "keyframes_stored": 5,
+      "needle_qa_accuracy": 0.3333333333333333,
+      "query_latency_ms": 359.9625163339321
+    },
+    {
+      "stream_id": "stream_14",
+      "method_name": "soft_prefix_dedup",
+      "total_budget_bytes": 16384,
+      "stored_bytes": 16280,
+      "keyframes_stored": 5,
+      "needle_qa_accuracy": 0.3333333333333333,
+      "query_latency_ms": 142.8920816658016
+    },
+    {
+      "stream_id": "stream_15",
+      "method_name": "webp_per_frame",
+      "total_budget_bytes": 4096,
+      "stored_bytes": 4028,
+      "keyframes_stored": 32,
+      "needle_qa_accuracy": 0.0,
+      "query_latency_ms": 395.90600666694326
+    },
+    {
+      "stream_id": "stream_15",
+      "method_name": "latent_dct_dedup",
+      "total_budget_bytes": 4096,
+      "stored_bytes": 4092,
+      "keyframes_stored": 5,
+      "needle_qa_accuracy": 0.3333333333333333,
+      "query_latency_ms": 371.73111833302147
+    },
+    {
+      "stream_id": "stream_15",
+      "method_name": "soft_prefix_dedup",
+      "total_budget_bytes": 4096,
+      "stored_bytes": 4072,
+      "keyframes_stored": 5,
+      "needle_qa_accuracy": 0.3333333333333333,
+      "query_latency_ms": 153.94158533248023
+    },
+    {
+      "stream_id": "stream_15",
+      "method_name": "webp_per_frame",
+      "total_budget_bytes": 8192,
+      "stored_bytes": 7874,
+      "keyframes_stored": 32,
+      "needle_qa_accuracy": 0.0,
+      "query_latency_ms": 389.16175866628083
+    },
+    {
+      "stream_id": "stream_15",
+      "method_name": "latent_dct_dedup",
+      "total_budget_bytes": 8192,
+      "stored_bytes": 8177,
+      "keyframes_stored": 5,
+      "needle_qa_accuracy": 0.3333333333333333,
+      "query_latency_ms": 476.794484333368
+    },
+    {
+      "stream_id": "stream_15",
+      "method_name": "soft_prefix_dedup",
+      "total_budget_bytes": 8192,
+      "stored_bytes": 7946,
+      "keyframes_stored": 5,
+      "needle_qa_accuracy": 0.0,
+      "query_latency_ms": 209.39433166616558
+    },
+    {
+      "stream_id": "stream_15",
+      "method_name": "webp_per_frame",
+      "total_budget_bytes": 16384,
+      "stored_bytes": 15828,
+      "keyframes_stored": 32,
+      "needle_qa_accuracy": 0.3333333333333333,
+      "query_latency_ms": 351.9309980001708
+    },
+    {
+      "stream_id": "stream_15",
+      "method_name": "latent_dct_dedup",
+      "total_budget_bytes": 16384,
+      "stored_bytes": 16212,
+      "keyframes_stored": 5,
+      "needle_qa_accuracy": 0.3333333333333333,
+      "query_latency_ms": 400.2306760006225
+    },
+    {
+      "stream_id": "stream_15",
+      "method_name": "soft_prefix_dedup",
+      "total_budget_bytes": 16384,
+      "stored_bytes": 16274,
+      "keyframes_stored": 5,
+      "needle_qa_accuracy": 0.3333333333333333,
+      "query_latency_ms": 181.5256273336369
+    }
+  ],
+  "summary": [
+    {
+      "method_name": "latent_dct_dedup",
+      "total_budget_bytes": 4096,
+      "avg_bytes_per_frame": 127.86328125,
+      "stored_bytes_mean": 4091.625,
+      "keyframes_stored_mean": 5.125,
+      "needle_qa_accuracy_mean": 0.35416666666666663,
+      "needle_qa_ci95_low": 0.20833333333333331,
+      "needle_qa_ci95_high": 0.5,
+      "query_latency_ms_mean": 374.6291874374871
+    },
+    {
+      "method_name": "latent_dct_dedup",
+      "total_budget_bytes": 8192,
+      "avg_bytes_per_frame": 255.494140625,
+      "stored_bytes_mean": 8175.8125,
+      "keyframes_stored_mean": 5.125,
+      "needle_qa_accuracy_mean": 0.49999999999999994,
+      "needle_qa_ci95_low": 0.3333333333333333,
+      "needle_qa_ci95_high": 0.6875,
+      "query_latency_ms_mean": 379.27418629186604
+    },
+    {
+      "method_name": "latent_dct_dedup",
+      "total_budget_bytes": 16384,
+      "avg_bytes_per_frame": 507.705078125,
+      "stored_bytes_mean": 16246.5625,
+      "keyframes_stored_mean": 5.125,
+      "needle_qa_accuracy_mean": 0.43749999999999994,
+      "needle_qa_ci95_low": 0.29166666666666663,
+      "needle_qa_ci95_high": 0.5833333333333333,
+      "query_latency_ms_mean": 383.2344906459184
+    },
+    {
+      "method_name": "soft_prefix_dedup",
+      "total_budget_bytes": 4096,
+      "avg_bytes_per_frame": 126.3046875,
+      "stored_bytes_mean": 4041.75,
+      "keyframes_stored_mean": 5.125,
+      "needle_qa_accuracy_mean": 0.22916666666666666,
+      "needle_qa_ci95_low": 0.10416666666666666,
+      "needle_qa_ci95_high": 0.35416666666666663,
+      "query_latency_ms_mean": 130.9807048540203
+    },
+    {
+      "method_name": "soft_prefix_dedup",
+      "total_budget_bytes": 8192,
+      "avg_bytes_per_frame": 249.07421875,
+      "stored_bytes_mean": 7970.375,
+      "keyframes_stored_mean": 5.125,
+      "needle_qa_accuracy_mean": 0.22916666666666666,
+      "needle_qa_ci95_low": 0.10416666666666666,
+      "needle_qa_ci95_high": 0.35416666666666663,
+      "query_latency_ms_mean": 148.2110476249924
+    },
+    {
+      "method_name": "soft_prefix_dedup",
+      "total_budget_bytes": 16384,
+      "avg_bytes_per_frame": 506.7890625,
+      "stored_bytes_mean": 16217.25,
+      "keyframes_stored_mean": 5.125,
+      "needle_qa_accuracy_mean": 0.3333333333333333,
+      "needle_qa_ci95_low": 0.1875,
+      "needle_qa_ci95_high": 0.5,
+      "query_latency_ms_mean": 160.16711272916004
+    },
+    {
+      "method_name": "webp_per_frame",
+      "total_budget_bytes": 4096,
+      "avg_bytes_per_frame": 124.62890625,
+      "stored_bytes_mean": 3988.125,
+      "keyframes_stored_mean": 32.0,
+      "needle_qa_accuracy_mean": 0.25,
+      "needle_qa_ci95_low": 0.10416666666666666,
+      "needle_qa_ci95_high": 0.41666666666666663,
+      "query_latency_ms_mean": 1294.265601833293
+    },
+    {
+      "method_name": "webp_per_frame",
+      "total_budget_bytes": 8192,
+      "avg_bytes_per_frame": 244.7265625,
+      "stored_bytes_mean": 7831.25,
+      "keyframes_stored_mean": 32.0,
+      "needle_qa_accuracy_mean": 0.25,
+      "needle_qa_ci95_low": 0.125,
+      "needle_qa_ci95_high": 0.375,
+      "query_latency_ms_mean": 311.06629160422017
+    },
+    {
+      "method_name": "webp_per_frame",
+      "total_budget_bytes": 16384,
+      "avg_bytes_per_frame": 492.75390625,
+      "stored_bytes_mean": 15768.125,
+      "keyframes_stored_mean": 32.0,
+      "needle_qa_accuracy_mean": 0.41666666666666663,
+      "needle_qa_ci95_low": 0.24999999999999997,
+      "needle_qa_ci95_high": 0.6041666666666666,
+      "query_latency_ms_mean": 323.2692323333216
+    }
+  ]
+}

@@ -125,8 +125,175 @@ class Qwen25VlMemoryQa:
 
     def __init__(self, model_name: str = "Qwen/Qwen2.5-VL-3B-Instruct") -> None:
         self.model_name = model_name
+        self.last_timing_ms: dict[str, float] = {}
+
+    def extract_visual_tokens(self, image: Image.Image) -> tuple[np.ndarray, dict[str, Any]]:
+        """Run only the processor + Qwen2.5-VL visual tower and return post-merger (N, D) tokens."""
+        from time import perf_counter
+        import torch
+
+        processor, model = _load_qwen25_vl(self.model_name)
+        image_rgb = _pil_to_uint8(image)
+        t0 = perf_counter()
+        messages = [
+            {
+                "role": "user",
+                "content": [
+                    {"type": "image", "image": image_rgb},
+                    {"type": "text", "text": ""},
+                ],
+            }
+        ]
+        inputs = processor.apply_chat_template(
+            messages,
+            add_generation_prompt=False,
+            tokenize=True,
+            return_dict=True,
+            return_tensors="pt",
+        ).to(model.device)
+        pixel_values = inputs["pixel_values"].to(device=model.device, dtype=model.dtype)
+        image_grid_thw = inputs["image_grid_thw"]
+        with torch.no_grad():
+            if hasattr(model, "get_image_features"):
+                feat_out = model.get_image_features(pixel_values=pixel_values, image_grid_thw=image_grid_thw)
+                if isinstance(feat_out, torch.Tensor):
+                    embeds = feat_out
+                elif isinstance(feat_out, (tuple, list)):
+                    embeds = feat_out[0]
+                elif hasattr(feat_out, "pooler_output") and feat_out.pooler_output is not None:
+                    po = feat_out.pooler_output
+                    embeds = po[0] if isinstance(po, (tuple, list)) else po
+                else:
+                    embeds = feat_out.last_hidden_state
+            else:
+                visual = getattr(model, "visual", None) or model.model.visual
+                embeds = visual(pixel_values.type(visual.dtype), grid_thw=image_grid_thw)
+        if embeds.device.type == "cuda":
+            torch.cuda.synchronize(embeds.device)
+        vit_ms = (perf_counter() - t0) * 1000.0
+        tokens = embeds.detach().to("cpu", dtype=torch.float32).numpy()
+        if tokens.ndim == 3 and tokens.shape[0] == 1:
+            tokens = tokens[0]
+        grid = image_grid_thw.detach().to("cpu").tolist()
+        info = {
+            "vit_ms": float(vit_ms),
+            "num_visual_tokens": int(tokens.shape[0]),
+            "hidden_dim": int(tokens.shape[1]),
+            "grid_thw": grid,
+        }
+        self.last_timing_ms = {"vit_ms": float(vit_ms)}
+        return np.ascontiguousarray(tokens, dtype=np.float32), info
+
+    def answer_from_visual_embeds(
+        self,
+        question: str,
+        visual_embeds: np.ndarray,
+        *,
+        grid_hw: tuple[int, int] | None = None,
+        max_new_tokens: int = 8,
+    ) -> tuple[str, dict[str, Any]]:
+        """Answer a question directly from compressed post-merger visual tokens (zero ViT/RGB decode)."""
+        from time import perf_counter
+        import torch
+
+        processor, model = _load_qwen25_vl(self.model_name)
+        arr = np.asarray(visual_embeds, dtype=np.float32)
+        if arr.ndim != 2 or arr.shape[0] < 1:
+            raise ValueError(f"Expected 2D visual_embeds (K, D), got {arr.shape}")
+        k = int(arr.shape[0])
+
+        instruction = (
+            "Answer the question using only the supplied memory. Reply with only the short answer, "
+            "without explanation. For a count reply with one integer; for yes/no reply yes or no; "
+            "for a left/right question reply left or right. If unsupported, reply unknown.\n"
+            f"Question: {question}"
+        )
+        # Build exact chat prompt containing exactly K <|image_pad|> placeholders.
+        placeholders = "<|vision_start|>" + ("<|image_pad|>" * k) + "<|vision_end|>"
+        prompt_text = (
+            "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n"
+            f"<|im_start|>user\n{placeholders}{instruction}<|im_end|>\n"
+            "<|im_start|>assistant\n"
+        )
+        tokenizer = processor.tokenizer
+        encoded = tokenizer(prompt_text, return_tensors="pt", add_special_tokens=False)
+        input_ids = encoded["input_ids"].to(model.device)
+        attention_mask = encoded["attention_mask"].to(model.device)
+
+        image_pad_id = tokenizer.convert_tokens_to_ids("<|image_pad|>")
+        pad_mask = input_ids == image_pad_id
+        n_pads = int(pad_mask.sum().item())
+        if n_pads != k:
+            raise RuntimeError(f"Placeholder count mismatch: expected {k} <|image_pad|> tokens, got {n_pads}")
+
+        gen_kwargs: dict[str, Any] = {}
+        rope_used = False
+        rope_owner = model if hasattr(model, "get_rope_index") else getattr(model, "model", None)
+        if grid_hw is not None and int(grid_hw[0]) * int(grid_hw[1]) == k and rope_owner is not None and hasattr(rope_owner, "get_rope_index"):
+            try:
+                image_grid_thw = torch.tensor(
+                    [[1, int(grid_hw[0]) * 2, int(grid_hw[1]) * 2]],
+                    device=model.device,
+                    dtype=torch.long,
+                )
+                rope_out = rope_owner.get_rope_index(
+                    input_ids=input_ids,
+                    image_grid_thw=image_grid_thw,
+                    attention_mask=attention_mask,
+                )
+                if isinstance(rope_out, tuple) and rope_out[0] is not None:
+                    gen_kwargs["position_ids"] = rope_out[0]
+                    rope_used = True
+            except Exception:
+                rope_used = False
+
+        t0 = perf_counter()
+        embed_layer = model.get_input_embeddings()
+        with torch.no_grad():
+            inputs_embeds = embed_layer(input_ids).clone()
+            vis_tensor = torch.from_numpy(arr).to(device=model.device, dtype=inputs_embeds.dtype)
+            inputs_embeds[pad_mask] = vis_tensor
+            try:
+                generated = model.generate(
+                    inputs_embeds=inputs_embeds,
+                    attention_mask=attention_mask,
+                    max_new_tokens=max_new_tokens,
+                    do_sample=False,
+                    **gen_kwargs,
+                )
+            except Exception:
+                if not rope_used:
+                    raise
+                rope_used = False
+                generated = model.generate(
+                    inputs_embeds=inputs_embeds,
+                    attention_mask=attention_mask,
+                    max_new_tokens=max_new_tokens,
+                    do_sample=False,
+                )
+        if inputs_embeds.device.type == "cuda":
+            torch.cuda.synchronize(inputs_embeds.device)
+        gen_ms = (perf_counter() - t0) * 1000.0
+        # HF generate with inputs_embeds returns only newly generated token IDs (or full in older versions).
+        if generated.shape[1] > input_ids.shape[1] and torch.equal(generated[:, : input_ids.shape[1]], input_ids):
+            trimmed = generated[:, input_ids.shape[1] :]
+        else:
+            trimmed = generated
+        text = processor.batch_decode(
+            trimmed,
+            skip_special_tokens=True,
+            clean_up_tokenization_spaces=False,
+        )[0].strip()
+        timing = {
+            "prefill_and_gen_ms": float(gen_ms),
+            "num_visual_tokens": k,
+            "mrope_used": rope_used,
+        }
+        self.last_timing_ms = dict(timing)
+        return text, timing
 
     def answer(self, question: str, *, text: str | None = None, image: Image.Image | None = None) -> str:
+        from time import perf_counter
         import torch
 
         if text is None and image is None:
@@ -145,14 +312,145 @@ class Qwen25VlMemoryQa:
             content.append({"type": "text", "text": f"Stored memory:\n{text}\n\n{instruction}"})
         else:
             content.append({"type": "text", "text": instruction})
+        t0 = perf_counter()
         inputs = processor.apply_chat_template(
             [{"role": "user", "content": content}], add_generation_prompt=True,
             tokenize=True, return_dict=True, return_tensors="pt",
         ).to(model.device)
         with torch.no_grad():
             generated = model.generate(**inputs, max_new_tokens=8, do_sample=False)
+        if inputs.input_ids.device.type == "cuda":
+            torch.cuda.synchronize(inputs.input_ids.device)
+        self.last_timing_ms = {"end_to_end_ms": float((perf_counter() - t0) * 1000.0)}
         trimmed = [out[len(inp):] for inp, out in zip(inputs.input_ids, generated)]
         return processor.batch_decode(trimmed, skip_special_tokens=True, clean_up_tokenization_spaces=False)[0].strip()
+
+    def answer_batch(self, questions: list[str], *, image: Image.Image) -> list[str]:
+        """Batched greedy QA for multiple questions sharing the same image."""
+        from time import perf_counter
+        import torch
+
+        if not questions:
+            return []
+        if len(questions) == 1:
+            return [self.answer(questions[0], image=image)]
+
+        processor, model = _load_qwen25_vl(self.model_name)
+        img_rgb = _pil_to_uint8(image)
+        texts: list[str] = []
+        for question in questions:
+            instruction = (
+                "Answer the question using only the supplied memory. Reply with only the short answer, "
+                "without explanation. For a count reply with one integer; for yes/no reply yes or no; "
+                "for a left/right question reply left or right. If unsupported, reply unknown.\n"
+                f"Question: {question}"
+            )
+            content = [{"type": "image", "image": img_rgb}, {"type": "text", "text": instruction}]
+            texts.append(
+                processor.apply_chat_template(
+                    [{"role": "user", "content": content}],
+                    add_generation_prompt=True,
+                    tokenize=False,
+                )
+            )
+
+        tokenizer = processor.tokenizer
+        old_side = tokenizer.padding_side
+        tokenizer.padding_side = "left"
+        try:
+            t0 = perf_counter()
+            inputs = processor(
+                text=texts,
+                images=[img_rgb] * len(questions),
+                padding=True,
+                return_tensors="pt",
+            ).to(model.device)
+            with torch.no_grad():
+                generated = model.generate(**inputs, max_new_tokens=8, do_sample=False)
+            if inputs.input_ids.device.type == "cuda":
+                torch.cuda.synchronize(inputs.input_ids.device)
+            self.last_timing_ms = {"end_to_end_ms": float((perf_counter() - t0) * 1000.0)}
+            in_len = inputs.input_ids.shape[1]
+            trimmed = generated[:, in_len:]
+            decoded = processor.batch_decode(trimmed, skip_special_tokens=True, clean_up_tokenization_spaces=False)
+            return [s.strip() for s in decoded]
+        finally:
+            tokenizer.padding_side = old_side
+
+
+@lru_cache(maxsize=1)
+def _load_smolvlm(model_name: str):
+    import torch
+    from transformers import AutoProcessor
+
+    try:
+        from transformers import AutoModelForImageTextToText as _AutoVLM
+    except ImportError:
+        from transformers import AutoModelForVision2Seq as _AutoVLM
+
+    dev = _device()
+    dtype = torch.bfloat16 if (dev == "cuda" and torch.cuda.is_bf16_supported()) else (torch.float16 if dev != "cpu" else torch.float32)
+    processor = AutoProcessor.from_pretrained(model_name)
+    if hasattr(processor, "image_processor") and hasattr(processor.image_processor, "do_image_splitting"):
+        processor.image_processor.do_image_splitting = False
+    model = _AutoVLM.from_pretrained(
+        model_name,
+        dtype=dtype,
+        attn_implementation="sdpa",
+    )
+    model.to(dev)
+    model.eval()
+    return processor, model
+
+
+class SmolVlmMemoryQa:
+    """Cross-family frozen evaluator (SigLIP + SmolLM2; independent of Qwen2.5-VL)."""
+
+    def __init__(self, model_name: str = "HuggingFaceTB/SmolVLM-Instruct") -> None:
+        self.model_name = model_name
+        self.last_timing_ms: dict[str, float] = {}
+
+    def answer(self, question: str, *, text: str | None = None, image: Image.Image | None = None) -> str:
+        from time import perf_counter
+        import torch
+
+        if text is None and image is None:
+            raise ValueError("QA needs stored text and/or a decoded image")
+        processor, model = _load_smolvlm(self.model_name)
+        instruction = (
+            "Answer the question using only the supplied memory. Reply with only the short answer, "
+            "without explanation. For a count reply with one integer; for yes/no reply yes or no; "
+            "for a left/right question reply left or right. If unsupported, reply unknown.\n"
+            f"Question: {question}"
+        )
+        content = []
+        images_arg = None
+        if image is not None:
+            content.append({"type": "image"})
+            images_arg = [_pil_to_uint8(image)]
+        if text is not None:
+            content.append({"type": "text", "text": f"Stored memory:\n{text}\n\n{instruction}"})
+        else:
+            content.append({"type": "text", "text": instruction})
+
+        prompt = processor.apply_chat_template(
+            [{"role": "user", "content": content}],
+            add_generation_prompt=True,
+        )
+        t0 = perf_counter()
+        if images_arg is not None:
+            inputs = processor(text=prompt, images=images_arg, return_tensors="pt")
+        else:
+            inputs = processor(text=prompt, return_tensors="pt")
+        inputs = {k: v.to(model.device) if hasattr(v, "to") else v for k, v in inputs.items()}
+        with torch.no_grad():
+            generated = model.generate(**inputs, max_new_tokens=8, do_sample=False)
+        if inputs["input_ids"].device.type == "cuda":
+            torch.cuda.synchronize(inputs["input_ids"].device)
+        self.last_timing_ms = {"end_to_end_ms": float((perf_counter() - t0) * 1000.0)}
+        in_len = inputs["input_ids"].shape[1]
+        trimmed = generated[:, in_len:]
+        return processor.batch_decode(trimmed, skip_special_tokens=True)[0].strip()
 
 
 @lru_cache(maxsize=1)

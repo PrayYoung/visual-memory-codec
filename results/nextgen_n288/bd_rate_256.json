@@ -1,0 +1,68 @@
+{
+  "latent_dct_rans": {
+    "bd_rate_pct": -7.146712230733055,
+    "bd_rate_ci95_low": -21.677431675667567,
+    "bd_rate_ci95_high": 11.905632807031957,
+    "bd_rate_valid_draws": 10000,
+    "bd_quality": 0.0008175222919656333,
+    "bd_quality_ci95_low": -0.012474183830408013,
+    "bd_quality_ci95_high": 0.013840364732474119,
+    "bd_quality_valid_draws": 10000,
+    "n_images": 288,
+    "n_resamples": 10000,
+    "valid": true,
+    "anchor": "webp_psnr_fine",
+    "budgets": [
+      256,
+      512,
+      1024,
+      2048,
+      4096,
+      8192
+    ]
+  },
+  "latent_rwht_e8": {
+    "bd_rate_pct": 8.468713861212906,
+    "bd_rate_ci95_low": -11.335663575683512,
+    "bd_rate_ci95_high": 30.708366999343664,
+    "bd_rate_valid_draws": 10000,
+    "bd_quality": -0.024391400941066843,
+    "bd_quality_ci95_low": -0.03987252364027983,
+    "bd_quality_ci95_high": -0.009201294624896878,
+    "bd_quality_valid_draws": 10000,
+    "n_images": 288,
+    "n_resamples": 10000,
+    "valid": true,
+    "anchor": "webp_psnr_fine",
+    "budgets": [
+      256,
+      512,
+      1024,
+      2048,
+      4096,
+      8192
+    ]
+  },
+  "original_raw_oracle": {
+    "bd_rate_pct": null,
+    "bd_rate_ci95_low": null,
+    "bd_rate_ci95_high": null,
+    "bd_rate_valid_draws": 0,
+    "bd_quality": null,
+    "bd_quality_ci95_low": null,
+    "bd_quality_ci95_high": null,
+    "bd_quality_valid_draws": 0,
+    "n_images": 288,
+    "n_resamples": 10000,
+    "valid": false,
+    "anchor": "webp_psnr_fine",
+    "budgets": [
+      256,
+      512,
+      1024,
+      2048,
+      4096,
+      8192
+    ]
+  }
+}

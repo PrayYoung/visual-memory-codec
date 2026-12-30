@@ -1,0 +1,144 @@
+{
+  "bd_rate": {
+    "latent_dct_rans": {
+      "bd_rate_pct": -40.3356649660923,
+      "bd_rate_ci95_low": -57.91641122144037,
+      "bd_rate_ci95_high": 124.13534512078515,
+      "bd_rate_valid_draws": 729,
+      "bd_quality": 0.013003443574796325,
+      "bd_quality_ci95_low": -0.03507979120446252,
+      "bd_quality_ci95_high": 0.06038640044749068,
+      "bd_quality_valid_draws": 1000,
+      "n_images": 48,
+      "n_resamples": 1000,
+      "valid": true,
+      "anchor": "webp_psnr_fine",
+      "budgets": [
+        1024,
+        2048,
+        4096
+      ]
+    },
+    "latent_legacy": {
+      "bd_rate_pct": 48.668320497158255,
+      "bd_rate_ci95_low": 27.355293829816464,
+      "bd_rate_ci95_high": 225.48854954534727,
+      "bd_rate_valid_draws": 808,
+      "bd_quality": -0.08191028235715608,
+      "bd_quality_ci95_low": -0.13479773350073115,
+      "bd_quality_ci95_high": -0.03066892303331736,
+      "bd_quality_valid_draws": 1000,
+      "n_images": 48,
+      "n_resamples": 1000,
+      "valid": true,
+      "anchor": "webp_psnr_fine",
+      "budgets": [
+        1024,
+        2048,
+        4096
+      ]
+    },
+    "original_raw_oracle": {
+      "bd_rate_pct": null,
+      "bd_rate_ci95_low": null,
+      "bd_rate_ci95_high": null,
+      "bd_rate_valid_draws": 0,
+      "bd_quality": null,
+      "bd_quality_ci95_low": null,
+      "bd_quality_ci95_high": null,
+      "bd_quality_valid_draws": 0,
+      "n_images": 48,
+      "n_resamples": 1000,
+      "valid": false,
+      "anchor": "webp_psnr_fine",
+      "budgets": [
+        1024,
+        2048,
+        4096
+      ]
+    }
+  },
+  "paired": [
+    {
+      "method_name": "latent_legacy",
+      "reference": "webp_psnr_fine",
+      "budget_bytes": 1024,
+      "n_paired": 48,
+      "diff_mean": -0.125,
+      "ci95_low": -0.1875,
+      "ci95_high": -0.0625
+    },
+    {
+      "method_name": "latent_dct_rans",
+      "reference": "webp_psnr_fine",
+      "budget_bytes": 1024,
+      "n_paired": 48,
+      "diff_mean": 0.010416666666666666,
+      "ci95_low": -0.057291666666666664,
+      "ci95_high": 0.078125
+    },
+    {
+      "method_name": "original_raw_oracle",
+      "reference": "webp_psnr_fine",
+      "budget_bytes": 1024,
+      "n_paired": 48,
+      "diff_mean": 0.057291666666666664,
+      "ci95_low": -0.0001302083333332889,
+      "ci95_high": 0.11471354166666714
+    },
+    {
+      "method_name": "latent_legacy",
+      "reference": "webp_psnr_fine",
+      "budget_bytes": 2048,
+      "n_paired": 48,
+      "diff_mean": -0.08854166666666667,
+      "ci95_low": -0.16145833333333334,
+      "ci95_high": -0.015625
+    },
+    {
+      "method_name": "latent_dct_rans",
+      "reference": "webp_psnr_fine",
+      "budget_bytes": 2048,
+      "n_paired": 48,
+      "diff_mean": 0.026041666666666668,
+      "ci95_low": -0.041666666666666664,
+      "ci95_high": 0.09375
+    },
+    {
+      "method_name": "original_raw_oracle",
+      "reference": "webp_psnr_fine",
+      "budget_bytes": 2048,
+      "n_paired": 48,
+      "diff_mean": 0.052083333333333336,
+      "ci95_low": -0.010416666666666666,
+      "ci95_high": 0.11458333333333333
+    },
+    {
+      "method_name": "latent_legacy",
+      "reference": "webp_psnr_fine",
+      "budget_bytes": 4096,
+      "n_paired": 48,
+      "diff_mean": -0.020833333333333332,
+      "ci95_low": -0.07291666666666667,
+      "ci95_high": 0.03125
+    },
+    {
+      "method_name": "latent_dct_rans",
+      "reference": "webp_psnr_fine",
+      "budget_bytes": 4096,
+      "n_paired": 48,
+      "diff_mean": -0.026041666666666668,
+      "ci95_low": -0.078125,
+      "ci95_high": 0.026041666666666668
+    },
+    {
+      "method_name": "original_raw_oracle",
+      "reference": "webp_psnr_fine",
+      "budget_bytes": 4096,
+      "n_paired": 48,
+      "diff_mean": 0.0,
+      "ci95_low": -0.052083333333333336,
+      "ci95_high": 0.052083333333333336
+    }
+  ]
+}

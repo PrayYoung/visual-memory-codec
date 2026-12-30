@@ -1,0 +1,314 @@
+{
+  "vs_webp_psnr_fine": {
+    "latent_dct_rans": {
+      "bd_rate_pct": -5.103289037527558,
+      "bd_rate_ci95_low": -50.98551710524486,
+      "bd_rate_ci95_high": 26.782163638601876,
+      "bd_rate_valid_draws": 1000,
+      "bd_quality": 0.0029051086752276967,
+      "bd_quality_ci95_low": -0.02660852089946478,
+      "bd_quality_ci95_high": 0.03483776934402665,
+      "bd_quality_valid_draws": 1000,
+      "n_images": 48,
+      "n_resamples": 1000,
+      "valid": true,
+      "anchor": "webp_psnr_fine",
+      "budgets": [
+        256,
+        512,
+        1024,
+        2048,
+        4096,
+        8192
+      ]
+    },
+    "latent_legacy": {
+      "bd_rate_pct": 200.8036273310621,
+      "bd_rate_ci95_low": 89.45298352887208,
+      "bd_rate_ci95_high": 297.6630748036753,
+      "bd_rate_valid_draws": 1000,
+      "bd_quality": -0.13739241173986608,
+      "bd_quality_ci95_low": -0.17510658929529022,
+      "bd_quality_ci95_high": -0.09998295571718878,
+      "bd_quality_valid_draws": 1000,
+      "n_images": 48,
+      "n_resamples": 1000,
+      "valid": true,
+      "anchor": "webp_psnr_fine",
+      "budgets": [
+        256,
+        512,
+        1024,
+        2048,
+        4096,
+        8192
+      ]
+    },
+    "latent_lloyd_max": {
+      "bd_rate_pct": 13.539435699506818,
+      "bd_rate_ci95_low": -29.713292517589426,
+      "bd_rate_ci95_high": 58.368912726316786,
+      "bd_rate_valid_draws": 1000,
+      "bd_quality": -0.025795542240818203,
+      "bd_quality_ci95_low": -0.06058790209560005,
+      "bd_quality_ci95_high": 0.00952811257467063,
+      "bd_quality_valid_draws": 1000,
+      "n_images": 48,
+      "n_resamples": 1000,
+      "valid": true,
+      "anchor": "webp_psnr_fine",
+      "budgets": [
+        256,
+        512,
+        1024,
+        2048,
+        4096,
+        8192
+      ]
+    },
+    "latent_rwht_e8": {
+      "bd_rate_pct": 10.152654826775432,
+      "bd_rate_ci95_low": -42.37479102464023,
+      "bd_rate_ci95_high": 39.702789240326645,
+      "bd_rate_valid_draws": 1000,
+      "bd_quality": -0.006908071794293036,
+      "bd_quality_ci95_low": -0.045017037655994796,
+      "bd_quality_ci95_high": 0.03157226318722314,
+      "bd_quality_valid_draws": 1000,
+      "n_images": 48,
+      "n_resamples": 1000,
+      "valid": true,
+      "anchor": "webp_psnr_fine",
+      "budgets": [
+        256,
+        512,
+        1024,
+        2048,
+        4096,
+        8192
+      ]
+    },
+    "original_raw_oracle": {
+      "bd_rate_pct": null,
+      "bd_rate_ci95_low": null,
+      "bd_rate_ci95_high": null,
+      "bd_rate_valid_draws": 0,
+      "bd_quality": null,
+      "bd_quality_ci95_low": null,
+      "bd_quality_ci95_high": null,
+      "bd_quality_valid_draws": 0,
+      "n_images": 48,
+      "n_resamples": 1000,
+      "valid": false,
+      "anchor": "webp_psnr_fine",
+      "budgets": [
+        256,
+        512,
+        1024,
+        2048,
+        4096,
+        8192
+      ]
+    },
+    "vlm_soft_prefix_pca": {
+      "bd_rate_pct": 191.74138305952062,
+      "bd_rate_ci95_low": 39.17349125585302,
+      "bd_rate_ci95_high": 447.86061871162786,
+      "bd_rate_valid_draws": 1000,
+      "bd_quality": -0.09798966123091524,
+      "bd_quality_ci95_low": -0.14673571974476898,
+      "bd_quality_ci95_high": -0.05146391856263408,
+      "bd_quality_valid_draws": 1000,
+      "n_images": 48,
+      "n_resamples": 1000,
+      "valid": true,
+      "anchor": "webp_psnr_fine",
+      "budgets": [
+        256,
+        512,
+        1024,
+        2048,
+        4096,
+        8192
+      ]
+    },
+    "webp_lex": {
+      "bd_rate_pct": 6.00195144938751,
+      "bd_rate_ci95_low": -32.57280622255643,
+      "bd_rate_ci95_high": 36.81904915674594,
+      "bd_rate_valid_draws": 1000,
+      "bd_quality": -0.0032824746726631826,
+      "bd_quality_ci95_low": -0.022406269485824463,
+      "bd_quality_ci95_high": 0.01445829400590378,
+      "bd_quality_valid_draws": 1000,
+      "n_images": 48,
+      "n_resamples": 1000,
+      "valid": true,
+      "anchor": "webp_psnr_fine",
+      "budgets": [
+        256,
+        512,
+        1024,
+        2048,
+        4096,
+        8192
+      ]
+    }
+  },
+  "vs_webp_lex": {
+    "latent_dct_rans": {
+      "bd_rate_pct": -11.282459139359402,
+      "bd_rate_ci95_low": -49.99245686054496,
+      "bd_rate_ci95_high": 31.761369558534863,
+      "bd_rate_valid_draws": 1000,
+      "bd_quality": 0.003826902360201001,
+      "bd_quality_ci95_low": -0.02511275800744263,
+      "bd_quality_ci95_high": 0.03191192778642972,
+      "bd_quality_valid_draws": 1000,
+      "n_images": 48,
+      "n_resamples": 1000,
+      "valid": true,
+      "anchor": "webp_lex",
+      "budgets": [
+        256,
+        512,
+        1024,
+        2048,
+        4096,
+        8192
+      ]
+    },
+    "latent_legacy": {
+      "bd_rate_pct": 187.32484481150794,
+      "bd_rate_ci95_low": 91.93460746008297,
+      "bd_rate_ci95_high": 352.03236782980787,
+      "bd_rate_valid_draws": 1000,
+      "bd_quality": -0.1361139873282998,
+      "bd_quality_ci95_low": -0.1783307689929492,
+      "bd_quality_ci95_high": -0.095902955114548,
+      "bd_quality_valid_draws": 1000,
+      "n_images": 48,
+      "n_resamples": 1000,
+      "valid": true,
+      "anchor": "webp_lex",
+      "budgets": [
+        256,
+        512,
+        1024,
+        2048,
+        4096,
+        8192
+      ]
+    },
+    "latent_lloyd_max": {
+      "bd_rate_pct": 5.9068265759124605,
+      "bd_rate_ci95_low": -28.820016259118944,
+      "bd_rate_ci95_high": 73.26276872894903,
+      "bd_rate_valid_draws": 1000,
+      "bd_quality": -0.026679996671126804,
+      "bd_quality_ci95_low": -0.0647096883598642,
+      "bd_quality_ci95_high": 0.010817814178607311,
+      "bd_quality_valid_draws": 1000,
+      "n_images": 48,
+      "n_resamples": 1000,
+      "valid": true,
+      "anchor": "webp_lex",
+      "budgets": [
+        256,
+        512,
+        1024,
+        2048,
+        4096,
+        8192
+      ]
+    },
+    "latent_rwht_e8": {
+      "bd_rate_pct": 4.225408699406641,
+      "bd_rate_ci95_low": -39.34671574090503,
+      "bd_rate_ci95_high": 54.19137061453412,
+      "bd_rate_valid_draws": 1000,
+      "bd_quality": -0.008715648406464771,
+      "bd_quality_ci95_low": -0.04816652137247129,
+      "bd_quality_ci95_high": 0.030865450249449883,
+      "bd_quality_valid_draws": 1000,
+      "n_images": 48,
+      "n_resamples": 1000,
+      "valid": true,
+      "anchor": "webp_lex",
+      "budgets": [
+        256,
+        512,
+        1024,
+        2048,
+        4096,
+        8192
+      ]
+    },
+    "original_raw_oracle": {
+      "bd_rate_pct": null,
+      "bd_rate_ci95_low": null,
+      "bd_rate_ci95_high": null,
+      "bd_rate_valid_draws": 0,
+      "bd_quality": null,
+      "bd_quality_ci95_low": null,
+      "bd_quality_ci95_high": null,
+      "bd_quality_valid_draws": 0,
+      "n_images": 48,
+      "n_resamples": 1000,
+      "valid": false,
+      "anchor": "webp_lex",
+      "budgets": [
+        256,
+        512,
+        1024,
+        2048,
+        4096,
+        8192
+      ]
+    },
+    "vlm_soft_prefix_pca": {
+      "bd_rate_pct": 203.36332556636458,
+      "bd_rate_ci95_low": 42.762057009699575,
+      "bd_rate_ci95_high": 496.12382534155387,
+      "bd_rate_valid_draws": 1000,
+      "bd_quality": -0.09511898235461552,
+      "bd_quality_ci95_low": -0.14648215074923096,
+      "bd_quality_ci95_high": -0.047110934658744275,
+      "bd_quality_valid_draws": 1000,
+      "n_images": 48,
+      "n_resamples": 1000,
+      "valid": true,
+      "anchor": "webp_lex",
+      "budgets": [
+        256,
+        512,
+        1024,
+        2048,
+        4096,
+        8192
+      ]
+    },
+    "webp_psnr_fine": {
+      "bd_rate_pct": -5.662114109524907,
+      "bd_rate_ci95_low": -26.910751385502298,
+      "bd_rate_ci95_high": 48.30811573600107,
+      "bd_rate_valid_draws": 1000,
+      "bd_quality": 0.0032824746726631826,
+      "bd_quality_ci95_low": -0.014458294005903784,
+      "bd_quality_ci95_high": 0.02240626948582446,
+      "bd_quality_valid_draws": 1000,
+      "n_images": 48,
+      "n_resamples": 1000,
+      "valid": true,
+      "anchor": "webp_lex",
+      "budgets": [
+        256,
+        512,
+        1024,
+        2048,
+        4096,
+        8192
+      ]
+    }
+  }
+}

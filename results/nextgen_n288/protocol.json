@@ -1,0 +1,24 @@
+{
+  "n_images": 288,
+  "n_questions": 1152,
+  "group_question_counts": {
+    "existence": 216,
+    "count": 216,
+    "attribute": 144,
+    "spatial": 216,
+    "state": 144,
+    "relational_reasoning": 216
+  },
+  "manifest_sha256": null,
+  "bootstrap": {
+    "resamples": 10000,
+    "seed": 20260820,
+    "unit": "image"
+  },
+  "batch_parity": {
+    "matches": 8,
+    "total": 8,
+    "speedup": 48.41404359377355,
+    "use_batch": true
+  }
+}

@@ -92,3 +92,7 @@ tmpdir/
 /.cache/
 /logs/
 /cache/
+
+# Large intermediate binary / checkpoint artifacts from next-gen runs
+results/**/pca_basis.npz
+results/**/per_scene_*.jsonl
