@@ -452,6 +452,58 @@ class SmolVlmMemoryQa:
         trimmed = generated[:, in_len:]
         return processor.batch_decode(trimmed, skip_special_tokens=True)[0].strip()
 
+    def answer_batch(self, questions: list[str], *, image: Image.Image) -> list[str]:
+        """Batched greedy QA for multiple questions sharing the same image."""
+        from time import perf_counter
+        import torch
+
+        if not questions:
+            return []
+        if len(questions) == 1:
+            return [self.answer(questions[0], image=image)]
+
+        processor, model = _load_smolvlm(self.model_name)
+        img_rgb = _pil_to_uint8(image)
+        prompts: list[str] = []
+        for question in questions:
+            instruction = (
+                "Answer the question using only the supplied memory. Reply with only the short answer, "
+                "without explanation. For a count reply with one integer; for yes/no reply yes or no; "
+                "for a left/right question reply left or right. If unsupported, reply unknown.\n"
+                f"Question: {question}"
+            )
+            content = [{"type": "image"}, {"type": "text", "text": instruction}]
+            prompts.append(
+                processor.apply_chat_template(
+                    [{"role": "user", "content": content}],
+                    add_generation_prompt=True,
+                )
+            )
+
+        tokenizer = processor.tokenizer
+        old_side = tokenizer.padding_side
+        tokenizer.padding_side = "left"
+        try:
+            t0 = perf_counter()
+            inputs = processor(
+                text=prompts,
+                images=[[img_rgb] for _ in questions],
+                padding=True,
+                return_tensors="pt",
+            )
+            inputs = {k: v.to(model.device) if hasattr(v, "to") else v for k, v in inputs.items()}
+            with torch.no_grad():
+                generated = model.generate(**inputs, max_new_tokens=8, do_sample=False)
+            if inputs["input_ids"].device.type == "cuda":
+                torch.cuda.synchronize(inputs["input_ids"].device)
+            self.last_timing_ms = {"end_to_end_ms": float((perf_counter() - t0) * 1000.0)}
+            in_len = inputs["input_ids"].shape[1]
+            trimmed = generated[:, in_len:]
+            decoded = processor.batch_decode(trimmed, skip_special_tokens=True)
+            return [s.strip() for s in decoded]
+        finally:
+            tokenizer.padding_side = old_side
+
 
 @lru_cache(maxsize=1)
 def _load_sd_turbo(model_name: str):

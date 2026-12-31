@@ -64,6 +64,20 @@ def test_paired_bootstrap_bd_rate():
     assert res["bd_rate_ci95_high"] is not None
 
 
+def test_bd_rate_plateau_uses_lowest_rate():
+    # Test reaches 0.5 quality at 2000 B and plateaus at 4000 B.
+    # Pareto-frontier semantics must keep 2000 B (not geometric mean 2828 B),
+    # yielding an exact -50.0% BD-Rate against anchor [2000, 4000] -> [0.4, 0.5].
+    anchor_r = [2000.0, 4000.0]
+    anchor_q = [0.4, 0.5]
+    test_r = [1000.0, 2000.0, 4000.0]
+    test_q = [0.4, 0.5, 0.5]
+    res = bd_rate(anchor_r, anchor_q, test_r, test_q)
+    assert res["valid"] is True
+    assert res["note"] == "monotone_envelope"
+    assert math.isclose(res["bd_rate_pct"], -50.0, abs_tol=1e-4)
+
+
 def test_pillow_codec_psnr_selection_mode():
     rng = np.random.default_rng(5)
     # Build a textured 256x256 synthetic image where resolution/quality tradeoff matters

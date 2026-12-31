@@ -1,8 +1,8 @@
 {
   "latent_dct_rans": {
-    "bd_rate_pct": -7.146712230733055,
-    "bd_rate_ci95_low": -21.677431675667567,
-    "bd_rate_ci95_high": 11.905632807031957,
+    "bd_rate_pct": -8.681031150482587,
+    "bd_rate_ci95_low": -22.86126884327629,
+    "bd_rate_ci95_high": 9.70264386424086,
     "bd_rate_valid_draws": 10000,
     "bd_quality": 0.0008175222919656333,
     "bd_quality_ci95_low": -0.012474183830408013,
@@ -22,9 +22,9 @@
     ]
   },
   "latent_rwht_e8": {
-    "bd_rate_pct": 8.468713861212906,
-    "bd_rate_ci95_low": -11.335663575683512,
-    "bd_rate_ci95_high": 30.708366999343664,
+    "bd_rate_pct": 4.974419352127923,
+    "bd_rate_ci95_low": -12.838333198234919,
+    "bd_rate_ci95_high": 27.98252528286338,
     "bd_rate_valid_draws": 10000,
     "bd_quality": -0.024391400941066843,
     "bd_quality_ci95_low": -0.03987252364027983,

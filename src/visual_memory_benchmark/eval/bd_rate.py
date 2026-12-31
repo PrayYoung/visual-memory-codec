@@ -37,14 +37,14 @@ def _pchip_integral(x: np.ndarray, y: np.ndarray, lo: float, hi: float) -> float
 
 
 def _ensure_strictly_increasing_xy(x: np.ndarray, y: np.ndarray) -> tuple[np.ndarray, np.ndarray] | None:
-    """Group duplicate x-values by averaging y and keep strictly increasing x."""
+    """Group duplicate x-values by keeping the minimum y (lowest log-rate Pareto point)."""
     if x.size < 2:
         return None
     uniq_x = np.unique(x)
     if uniq_x.size < 2:
         return None
-    avg_y = np.array([y[x == xv].mean() for xv in uniq_x], dtype=np.float64)
-    return uniq_x, avg_y
+    min_y = np.array([y[x == xv].min() for xv in uniq_x], dtype=np.float64)
+    return uniq_x, min_y
 
 
 def bd_quality(

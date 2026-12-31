@@ -231,12 +231,25 @@ def _eval_questions(qa, image: Image.Image, qs: list[dict], use_batch: bool) -> 
     return correct / len(qs), items, ms
 
 
-def run_track(track: str, max_new: int, out: Path, no_batch: bool) -> None:
+def _write_manifest_meta(out: Path, manifest: dict, mpath: Path, evaluator: str, evaluator_model: str | None = None) -> None:
+    out.mkdir(parents=True, exist_ok=True)
+    meta = {
+        "n_images": manifest["n_images"],
+        "n_questions": manifest["n_questions"],
+        "manifest_sha256": _sha256(mpath),
+        "source_sha256": manifest.get("source_sha256"),
+        "evaluator": evaluator,
+        "evaluator_model": evaluator_model,
+    }
+    (out / "manifest_meta.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
+
+
+def run_track(track: str, max_new: int, out: Path, no_batch: bool, evaluator: str = "qwen25vl") -> None:
     import torch
-    from visual_memory_benchmark.models.hf_adapters import Qwen25VlMemoryQa
+    from visual_memory_benchmark.models.hf_adapters import Qwen25VlMemoryQa, SmolVlmMemoryQa
 
     root = REPO_ROOT
-    manifest, _ = stage_canonical_n288(root)
+    manifest, mpath = stage_canonical_n288(root)
     out.mkdir(parents=True, exist_ok=True)
 
     image_size = 384 if track == "384" else 256
@@ -250,12 +263,17 @@ def run_track(track: str, max_new: int, out: Path, no_batch: bool) -> None:
         img = Image.open(root / item["image_relpath"]).convert("RGB").resize((image_size, image_size), Image.Resampling.LANCZOS)
         samples.append(SceneSample(sample_id=sid, image=img, objects=None, metadata={"qa": item["qa"], "image_id": item["image_id"]}))
 
+    if evaluator == "smolvlm":
+        qa = SmolVlmMemoryQa()
+    else:
+        qa = Qwen25VlMemoryQa()
+    _write_manifest_meta(out, manifest, mpath, evaluator=evaluator, evaluator_model=qa.model_name)
+
+    print(f"=== TRACK {track}px ({evaluator}: {qa.model_name}): {len(done_ids)}/288 done, {len(samples) - len(done_ids)} pending (max_new={max_new}) ===", flush=True)
     pending = [s for s in samples if s.sample_id not in done_ids]
-    print(f"=== TRACK {track}px: {len(done_ids)}/288 done, {len(pending)} pending (max_new={max_new}) ===", flush=True)
     if not pending:
         return
 
-    qa = Qwen25VlMemoryQa()
     use_batch = False if no_batch else _check_batch_parity(qa, samples, out)
 
     if track == "384":
@@ -512,6 +530,7 @@ def main() -> None:
     parser.add_argument("--output", default="results/nextgen_n288")
     parser.add_argument("--stage-only", action="store_true")
     parser.add_argument("--track", choices=("384", "256"))
+    parser.add_argument("--evaluator", choices=("qwen25vl", "smolvlm"), default="qwen25vl")
     parser.add_argument("--max-new", type=int, default=96)
     parser.add_argument("--no-batch", action="store_true")
     parser.add_argument("--finalize", action="store_true")
@@ -520,21 +539,28 @@ def main() -> None:
     out = Path(args.output)
     if args.stage_only:
         manifest, mpath = stage_canonical_n288(REPO_ROOT)
+        _write_manifest_meta(out, manifest, mpath, evaluator=args.evaluator)
         print(json.dumps({"n_images": manifest["n_images"], "n_questions": manifest["n_questions"], "manifest_sha256": _sha256(mpath)}, indent=2))
         return
     if args.track:
-        run_track(args.track, args.max_new, out, args.no_batch)
+        run_track(args.track, args.max_new, out, args.no_batch, evaluator=args.evaluator)
     if args.finalize:
         _finalize_track(out, "384", BUDGETS_384, "webp_psnr_fine_384")
         _finalize_track(out, "256", BUDGETS_256, "webp_psnr_fine")
         _join_paper1_canonical(out)
         mpath = REPO_ROOT / "data/gqa/formal_n288_manifest.json"
+        meta_path = out / "manifest_meta.json"
+        meta = json.loads(meta_path.read_text(encoding="utf-8")) if meta_path.is_file() else {}
+        manifest_sha = _sha256(mpath) if mpath.is_file() else meta.get("manifest_sha256")
         parity = json.loads((out / "batch_parity.json").read_text()) if (out / "batch_parity.json").is_file() else None
         proto = {
             "n_images": 288,
             "n_questions": 1152,
             "group_question_counts": EXPECTED_GROUPS,
-            "manifest_sha256": _sha256(mpath) if mpath.is_file() else None,
+            "manifest_sha256": manifest_sha,
+            "source_sha256": meta.get("source_sha256"),
+            "evaluator": meta.get("evaluator", args.evaluator),
+            "evaluator_model": meta.get("evaluator_model"),
             "bootstrap": {"resamples": N_RESAMPLES, "seed": SEED, "unit": "image"},
             "batch_parity": {k: parity[k] for k in ("matches", "total", "speedup", "use_batch")} if parity else None,
         }

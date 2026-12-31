@@ -1,8 +1,8 @@
 {
   "latent_dct_rans_384": {
     "bd_rate_pct": -33.758214532968566,
-    "bd_rate_ci95_low": -49.5494856342075,
-    "bd_rate_ci95_high": -17.442025192349963,
+    "bd_rate_ci95_low": -47.85642882580321,
+    "bd_rate_ci95_high": -15.915156412159567,
     "bd_rate_valid_draws": 10000,
     "bd_quality": 0.03056783628617815,
     "bd_quality_ci95_low": 0.013887588846177138,

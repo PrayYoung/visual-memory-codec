@@ -1,0 +1,66 @@
+{
+  "matches": 7,
+  "total": 8,
+  "seq_ms": 67115.61526000014,
+  "bat_ms": 4749.662682000235,
+  "speedup": 14.130606687996547,
+  "use_batch": false,
+  "details": [
+    {
+      "sample_id": "gqa_21",
+      "q": "On which side is the pillow?",
+      "seq": "Left",
+      "bat": "Left",
+      "match": true
+    },
+    {
+      "sample_id": "gqa_21",
+      "q": "Who is pointing at the picture the pillow is to the right of?",
+      "seq": "Grandma",
+      "bat": "Grandma",
+      "match": true
+    },
+    {
+      "sample_id": "gqa_21",
+      "q": "Which color is the tee shirt the girl wears?",
+      "seq": "Yellow",
+      "bat": "Yellow",
+      "match": true
+    },
+    {
+      "sample_id": "gqa_21",
+      "q": "What is the woman doing?",
+      "seq": "Reading",
+      "bat": "Reading",
+      "match": true
+    },
+    {
+      "sample_id": "gqa_2162",
+      "q": "Are there cans or bottles?",
+      "seq": "Yes",
+      "bat": "Yes",
+      "match": true
+    },
+    {
+      "sample_id": "gqa_2162",
+      "q": "How many bottle objects are visible?",
+      "seq": "1",
+      "bat": "2",
+      "match": false
+    },
+    {
+      "sample_id": "gqa_2162",
+      "q": "On which side is the lamp?",
+      "seq": "Left",
+      "bat": "Left",
+      "match": true
+    },
+    {
+      "sample_id": "gqa_2162",
+      "q": "What is on the appliance to the right of the bottle?",
+      "seq": "Wine glass",
+      "bat": "Wine glass",
+      "match": true
+    }
+  ]
+}

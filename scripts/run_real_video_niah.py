@@ -169,6 +169,22 @@ def main() -> None:
     avg_kfs = float(np.mean([len(s["kf_indices"]) for s in streams]))
     print(f"Built {len(streams)} streams x {STREAM_LEN} frames | avg keyframes = {avg_kfs:.2f}/{STREAM_LEN} (threshold={args.sim_threshold})", flush=True)
 
+    # Warm up GPU kernels so no method pays cold-start latency on stream_00.
+    print("Warming up GPU inference kernels...", flush=True)
+    w_frame = streams[0]["frames"][0]
+    w_q = streams[0]["needles"][0]["question"]["question"]
+    w_samp = SceneSample("warmup", w_frame, None, {})
+    _ = qa.answer(w_q, image=w_frame)
+    _ = dct_codec.decode(dct_codec.encode(w_samp, 2048))
+    if pca_basis is not None:
+        w_toks, w_info = qa.extract_visual_tokens(w_frame)
+        w_gh, w_gw = int(w_info["grid_thw"][0][1]) // 2, int(w_info["grid_thw"][0][2]) // 2
+        w_grid = (w_gh, w_gw) if w_gh * w_gw == w_toks.shape[0] else None
+        w_payload, w_meta = compress_visual_tokens(w_toks, 2048, pca_basis=pca_basis, grid_hw=w_grid)
+        w_embeds = decompress_visual_tokens(w_payload, pca_basis=pca_basis)
+        _ = qa.answer_from_visual_embeds(w_q, w_embeds, grid_hw=w_meta.get("pooled_grid_hw"))
+    print("Warmup done.", flush=True)
+
     rows: list[dict] = []
     for st in streams:
         sid = st["stream_id"]
@@ -184,7 +200,6 @@ def main() -> None:
             t_bytes = 0
             w_arts = {}
             for t, fr in enumerate(frames):
-                # Only need to encode all frames for exact byte accounting
                 samp = SceneSample(f"{sid}_f{t}", fr, None, {})
                 art = webp_codec.encode(samp, per_frame_b)
                 t_bytes += art.stored_bytes
@@ -204,8 +219,33 @@ def main() -> None:
                 "query_latency_ms": w_q_ms / len(st["needles"]),
             })
 
-            # 2. Latent DCT + keyframe dedup
+            # 2. Fair control: WebP + identical keyframe deduplication
             kf_budget = max(128, (total_budget - ptr_bytes) // n_kf)
+            wd_bytes = ptr_bytes
+            wd_arts = {}
+            for slot, f_idx in enumerate(kf_indices):
+                # Reuse the same sample_id as webp_per_frame so _candidate_cache hits!
+                samp = SceneSample(f"{sid}_f{f_idx}", frames[f_idx], None, {})
+                art = webp_codec.encode(samp, kf_budget)
+                wd_bytes += art.stored_bytes
+                wd_arts[slot] = art
+            wd_correct = 0
+            wd_q_ms = 0.0
+            for nd in st["needles"]:
+                slot = frame_map[nd["frame_idx"]]
+                t0 = perf_counter()
+                dec = webp_codec.decode(wd_arts[slot])
+                raw = qa.answer(nd["question"]["question"], image=dec)
+                wd_q_ms += (perf_counter() - t0) * 1000.0
+                wd_correct += int(normalize_answer(raw, nd["question"]["answer"]) == nd["question"]["answer"])
+            rows.append({
+                "stream_id": sid, "method_name": "webp_dedup", "total_budget_bytes": total_budget,
+                "stored_bytes": wd_bytes, "keyframes_stored": n_kf,
+                "needle_qa_accuracy": wd_correct / len(st["needles"]),
+                "query_latency_ms": wd_q_ms / len(st["needles"]),
+            })
+
+            # 3. Latent DCT + keyframe dedup
             d_bytes = ptr_bytes
             d_arts = {}
             for slot, f_idx in enumerate(kf_indices):
@@ -229,7 +269,7 @@ def main() -> None:
                 "query_latency_ms": d_q_ms / len(st["needles"]),
             })
 
-            # 3. Direct VLM Soft-Prefix + keyframe dedup
+            # 4. Direct VLM Soft-Prefix + keyframe dedup
             if pca_basis is not None:
                 sp_bytes = ptr_bytes
                 sp_payloads = {}
@@ -283,8 +323,32 @@ def main() -> None:
             "needle_qa_ci95_high": hi,
             "query_latency_ms_mean": float(np.mean([x["query_latency_ms"] for x in grp])),
         })
+
+    # Decompose dedup gain (webp_dedup - webp_per_frame) vs codec gain (latent_dct_dedup - webp_dedup)
+    by_mb: dict[tuple[str, int], float] = {
+        (r["method_name"], int(r["total_budget_bytes"])): float(r["needle_qa_accuracy_mean"])
+        for r in summary
+    }
+    decomposition: list[dict] = []
+    for budget in STREAM_BUDGETS:
+        w_pf = by_mb.get(("webp_per_frame", budget))
+        w_dd = by_mb.get(("webp_dedup", budget))
+        l_dd = by_mb.get(("latent_dct_dedup", budget))
+        if w_pf is not None and w_dd is not None and l_dd is not None:
+            decomposition.append({
+                "total_budget_bytes": budget,
+                "webp_per_frame": w_pf,
+                "webp_dedup": w_dd,
+                "latent_dct_dedup": l_dd,
+                "dedup_gain": w_dd - w_pf,
+                "codec_gain": l_dd - w_dd,
+                "total_gain": l_dd - w_pf,
+            })
+
     write_csv_rows(out / "video_niah_summary.csv", summary)
-    (out / "video_niah_results.json").write_text(json.dumps({"rows": rows, "summary": summary}, indent=2))
+    (out / "video_niah_results.json").write_text(
+        json.dumps({"rows": rows, "summary": summary, "decomposition": decomposition}, indent=2)
+    )
     print("\n--- Video NIAH Summary ---", flush=True)
     for r in summary:
         print(
@@ -293,6 +357,15 @@ def main() -> None:
             f"lat={r['query_latency_ms_mean']:.1f}ms",
             flush=True,
         )
+    if decomposition:
+        print("\n--- Dedup vs Codec Gain Decomposition ---", flush=True)
+        for d in decomposition:
+            print(
+                f"  B={d['total_budget_bytes']:5d} | dedup_gain={d['dedup_gain']:+.3f} (webp_dedup {d['webp_dedup']:.3f} - webp_pf {d['webp_per_frame']:.3f}) | "
+                f"codec_gain={d['codec_gain']:+.3f} (dct_dedup {d['latent_dct_dedup']:.3f} - webp_dedup {d['webp_dedup']:.3f}) | "
+                f"total={d['total_gain']:+.3f}",
+                flush=True,
+            )
 
 
 if __name__ == "__main__":
