@@ -57,16 +57,25 @@ def main() -> None:
         axis.errorbar(x, y, yerr=[lower, upper], marker=marker, color=color,
                       linewidth=2, capsize=2.5, label=label)
 
+    plateau = max(rows["visual_latent_memory"], key=lambda row: row["bytes"])
+    plateau_kib = plateau["bytes"] / 1024
+    plateau_bytes = round(plateau["bytes"])
+
     axis.axvline(4, color="#666666", linewidth=0.8, linestyle=":")
     axis.axvline(8, color="#666666", linewidth=0.8, linestyle=":")
-    axis.text(4.05, 0.115, "Nominal 4 KB", fontsize=8.5, va="bottom")
-    axis.text(8.05, 0.115, "Nominal 8 KB", fontsize=8.5, va="bottom")
-    axis.annotate("Latent plateaus at 3.93 KB", (3.928, 0.503), xytext=(4.75, 0.545),
-                  arrowprops={"arrowstyle": "-", "color": "#555555"}, fontsize=9)
+    axis.text(4.05, 0.115, "Nominal 4 KiB", fontsize=8.5, va="bottom")
+    axis.text(8.05, 0.115, "Nominal 8 KiB", fontsize=8.5, va="bottom")
+    axis.annotate(
+        f"Latent plateaus at {plateau_kib:.2f} KiB ({plateau_bytes:,} B)",
+        (plateau_kib, plateau["qa"]),
+        xytext=(4.2, 0.545),
+        arrowprops={"arrowstyle": "->", "color": "#555555", "shrinkB": 5},
+        fontsize=9,
+    )
     axis.set_title("Visual memory utility versus actual stored bytes")
-    axis.set_xlabel("Mean stored bytes (KB)")
+    axis.set_xlabel("Mean stored size (KiB, 1 KiB = 1,024 B)")
     axis.set_ylabel("Scene-QA accuracy")
-    axis.set_xlim(0, 8.8)
+    axis.set_xlim(0, 9.15)
     axis.set_ylim(0.08, 0.58)
     axis.grid(axis="y", alpha=0.25)
     axis.legend(frameon=False, ncol=2, loc="upper center", bbox_to_anchor=(0.5, -0.16))
