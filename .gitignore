@@ -96,3 +96,9 @@ tmpdir/
 # Large intermediate binary / checkpoint artifacts from next-gen runs
 results/**/pca_basis.npz
 results/**/per_scene_*.jsonl
+results/**/checkpoints/
+results/**/teacher_cache/
+results/**/*.pt
+results/**/*.pth
+results/**/*.npy
+results/**/*.npz

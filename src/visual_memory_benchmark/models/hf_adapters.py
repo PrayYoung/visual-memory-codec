@@ -65,12 +65,22 @@ def _load_qwen25_vl(model_name: str):
         min_pixels=256 * 28 * 28,
         max_pixels=768 * 28 * 28,
     )
-    model = Qwen2_5_VLForConditionalGeneration.from_pretrained(
-        model_name,
-        torch_dtype=dtype,
-        attn_implementation="sdpa",
-    )
-    model.to(_device())
+    try:
+        model = Qwen2_5_VLForConditionalGeneration.from_pretrained(
+            model_name,
+            torch_dtype=dtype,
+            attn_implementation="sdpa",
+            low_cpu_mem_usage=True,
+            device_map={"": _device()},
+        )
+    except Exception:
+        model = Qwen2_5_VLForConditionalGeneration.from_pretrained(
+            model_name,
+            torch_dtype=dtype,
+            attn_implementation="sdpa",
+            low_cpu_mem_usage=True,
+        )
+        model.to(_device())
     model.eval()
     return processor, model
 
@@ -231,16 +241,20 @@ class Qwen25VlMemoryQa:
         rope_owner = model if hasattr(model, "get_rope_index") else getattr(model, "model", None)
         if grid_hw is not None and int(grid_hw[0]) * int(grid_hw[1]) == k and rope_owner is not None and hasattr(rope_owner, "get_rope_index"):
             try:
+                import inspect
                 image_grid_thw = torch.tensor(
                     [[1, int(grid_hw[0]) * 2, int(grid_hw[1]) * 2]],
                     device=model.device,
                     dtype=torch.long,
                 )
-                rope_out = rope_owner.get_rope_index(
-                    input_ids=input_ids,
-                    image_grid_thw=image_grid_thw,
-                    attention_mask=attention_mask,
-                )
+                rope_kwargs: dict[str, Any] = {
+                    "input_ids": input_ids,
+                    "image_grid_thw": image_grid_thw,
+                    "attention_mask": attention_mask,
+                }
+                if "mm_token_type_ids" in inspect.signature(rope_owner.get_rope_index).parameters:
+                    rope_kwargs["mm_token_type_ids"] = pad_mask.to(dtype=torch.int32)
+                rope_out = rope_owner.get_rope_index(**rope_kwargs)
                 if isinstance(rope_out, tuple) and rope_out[0] is not None:
                     gen_kwargs["position_ids"] = rope_out[0]
                     rope_used = True
@@ -291,6 +305,135 @@ class Qwen25VlMemoryQa:
         }
         self.last_timing_ms = dict(timing)
         return text, timing
+
+    def answer_batch_from_visual_embeds(
+        self,
+        questions: list[str],
+        visual_embeds: np.ndarray,
+        *,
+        grid_hw: tuple[int, int] | None = None,
+        max_new_tokens: int = 8,
+    ) -> tuple[list[str], dict[str, Any]]:
+        """Batched greedy direct-injection QA for multiple questions sharing one compressed prefix."""
+        from time import perf_counter
+        import torch
+
+        if not questions:
+            return [], {"prefill_and_gen_ms": 0.0, "num_visual_tokens": 0, "mrope_used": False}
+        if len(questions) == 1:
+            ans, timing = self.answer_from_visual_embeds(
+                questions[0], visual_embeds, grid_hw=grid_hw, max_new_tokens=max_new_tokens
+            )
+            return [ans], timing
+
+        processor, model = _load_qwen25_vl(self.model_name)
+        arr = np.asarray(visual_embeds, dtype=np.float32)
+        if arr.ndim != 2 or arr.shape[0] < 1:
+            raise ValueError(f"Expected 2D visual_embeds (K, D), got {arr.shape}")
+        k = int(arr.shape[0])
+        bsz = len(questions)
+
+        placeholders = "<|vision_start|>" + ("<|image_pad|>" * k) + "<|vision_end|>"
+        prompts: list[str] = []
+        for question in questions:
+            instruction = (
+                "Answer the question using only the supplied memory. Reply with only the short answer, "
+                "without explanation. For a count reply with one integer; for yes/no reply yes or no; "
+                "for a left/right question reply left or right. If unsupported, reply unknown.\n"
+                f"Question: {question}"
+            )
+            prompts.append(
+                "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n"
+                f"<|im_start|>user\n{placeholders}{instruction}<|im_end|>\n"
+                "<|im_start|>assistant\n"
+            )
+
+        tokenizer = processor.tokenizer
+        old_side = tokenizer.padding_side
+        tokenizer.padding_side = "left"
+        try:
+            encoded = tokenizer(prompts, return_tensors="pt", padding=True, add_special_tokens=False)
+            input_ids = encoded["input_ids"].to(model.device)
+            attention_mask = encoded["attention_mask"].to(model.device)
+
+            image_pad_id = tokenizer.convert_tokens_to_ids("<|image_pad|>")
+            pad_mask = input_ids == image_pad_id
+            per_row = pad_mask.sum(dim=1)
+            if not bool((per_row == k).all().item()):
+                raise RuntimeError(f"Placeholder count mismatch in batch: expected {k}, got {per_row.tolist()}")
+
+            gen_kwargs: dict[str, Any] = {}
+            rope_used = False
+            rope_owner = model if hasattr(model, "get_rope_index") else getattr(model, "model", None)
+            if grid_hw is not None and int(grid_hw[0]) * int(grid_hw[1]) == k and rope_owner is not None and hasattr(rope_owner, "get_rope_index"):
+                try:
+                    import inspect
+                    image_grid_thw = torch.tensor(
+                        [[1, int(grid_hw[0]) * 2, int(grid_hw[1]) * 2]] * bsz,
+                        device=model.device,
+                        dtype=torch.long,
+                    )
+                    rope_kwargs: dict[str, Any] = {
+                        "input_ids": input_ids,
+                        "image_grid_thw": image_grid_thw,
+                        "attention_mask": attention_mask,
+                    }
+                    if "mm_token_type_ids" in inspect.signature(rope_owner.get_rope_index).parameters:
+                        rope_kwargs["mm_token_type_ids"] = pad_mask.to(dtype=torch.int32)
+                    rope_out = rope_owner.get_rope_index(**rope_kwargs)
+                    if isinstance(rope_out, tuple) and rope_out[0] is not None:
+                        gen_kwargs["position_ids"] = rope_out[0]
+                        rope_used = True
+                except Exception:
+                    rope_used = False
+
+            t0 = perf_counter()
+            embed_layer = model.get_input_embeddings()
+            with torch.no_grad():
+                inputs_embeds = embed_layer(input_ids).clone()
+                vis_tensor = torch.from_numpy(arr).to(device=model.device, dtype=inputs_embeds.dtype)
+                vis_batch = vis_tensor.unsqueeze(0).expand(bsz, -1, -1).reshape(bsz * k, -1)
+                inputs_embeds[pad_mask] = vis_batch
+                try:
+                    generated = model.generate(
+                        inputs_embeds=inputs_embeds,
+                        attention_mask=attention_mask,
+                        max_new_tokens=max_new_tokens,
+                        do_sample=False,
+                        **gen_kwargs,
+                    )
+                except Exception:
+                    if not rope_used:
+                        raise
+                    rope_used = False
+                    generated = model.generate(
+                        inputs_embeds=inputs_embeds,
+                        attention_mask=attention_mask,
+                        max_new_tokens=max_new_tokens,
+                        do_sample=False,
+                    )
+            if inputs_embeds.device.type == "cuda":
+                torch.cuda.synchronize(inputs_embeds.device)
+            gen_ms = (perf_counter() - t0) * 1000.0
+            in_len = input_ids.shape[1]
+            if generated.shape[1] > in_len and torch.equal(generated[:, :in_len], input_ids):
+                trimmed = generated[:, in_len:]
+            else:
+                trimmed = generated
+            decoded = processor.batch_decode(
+                trimmed,
+                skip_special_tokens=True,
+                clean_up_tokenization_spaces=False,
+            )
+            timing = {
+                "prefill_and_gen_ms": float(gen_ms),
+                "num_visual_tokens": k,
+                "mrope_used": rope_used,
+            }
+            self.last_timing_ms = dict(timing)
+            return [s.strip() for s in decoded], timing
+        finally:
+            tokenizer.padding_side = old_side
 
     def answer(self, question: str, *, text: str | None = None, image: Image.Image | None = None) -> str:
         from time import perf_counter

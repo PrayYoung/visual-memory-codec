@@ -1,0 +1,46 @@
+{
+  "rvq_rans_k32_v2__vs__webp_psnr_fine": {
+    "bd_rate_pct": null,
+    "bd_rate_ci95_low": null,
+    "bd_rate_ci95_high": null,
+    "bd_rate_valid_draws": 0,
+    "bd_quality": 0.1862796275897053,
+    "bd_quality_ci95_low": 0.16078204822688083,
+    "bd_quality_ci95_high": 0.21216864708371555,
+    "bd_quality_valid_draws": 10000,
+    "n_images": 288,
+    "n_resamples": 10000,
+    "valid": false,
+    "anchor": "webp_psnr_fine",
+    "budgets": [
+      256,
+      512,
+      1024,
+      2048,
+      4096
+    ],
+    "n_paired": 288
+  },
+  "rvq_rans_k32_v2__vs__latent_dct_rans": {
+    "bd_rate_pct": null,
+    "bd_rate_ci95_low": null,
+    "bd_rate_ci95_high": null,
+    "bd_rate_valid_draws": 8,
+    "bd_quality": 0.1914619043731296,
+    "bd_quality_ci95_low": 0.16770881319232847,
+    "bd_quality_ci95_high": 0.21558680233793395,
+    "bd_quality_valid_draws": 10000,
+    "n_images": 288,
+    "n_resamples": 10000,
+    "valid": false,
+    "anchor": "latent_dct_rans",
+    "budgets": [
+      256,
+      512,
+      1024,
+      2048,
+      4096
+    ],
+    "n_paired": 288
+  }
+}
