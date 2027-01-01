@@ -1,0 +1,4 @@
+avg_bytes_per_frame,dup_frames_mean,keyframes_stored_mean,method_name,needle_qa_accuracy_mean,needle_qa_ci95_high,needle_qa_ci95_low,query_latency_ms_mean,stored_bytes_mean,stream_len,tile_delta_frames_mean,total_budget_bytes
+127.96875,26.625,5.375,latent_hl_temporal,0.375,0.5416666666666666,0.22916666666666663,428.4899918541972,4095.0,32,0.0,4096
+255.96875,26.625,5.375,latent_hl_temporal,0.47916666666666663,0.625,0.33333333333333326,428.7141107708597,8191.0,32,0.0,8192
+511.982421875,26.5,5.375,latent_hl_temporal,0.47916666666666663,0.625,0.3333333333333333,433.21635004158077,16383.4375,32,0.125,16384

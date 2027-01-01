@@ -42,8 +42,9 @@ MODE_LLOYD_PACKED = 1
 MODE_LLOYD_RANS = 2
 MODE_DCT_RANS = 3
 MODE_RWHT_E8 = 4
+MODE_HL_RANS = 5
 
-SUPPORTED_MODES = ("fullres_lloyd_max", "dct_rans", "rwht_e8")
+SUPPORTED_MODES = ("fullres_lloyd_max", "dct_rans", "rwht_e8", "hl_rans")
 
 _RWHT_BLOCK = 64
 _RWHT_SEED = 20261229
@@ -547,6 +548,11 @@ def compress_latent(
         payload, meta = _compress_dct_rans(arr, budget_bytes, **kwargs)
     elif mode == "rwht_e8":
         payload, meta = _compress_rwht_e8(arr, budget_bytes, **kwargs)
+    elif mode == "hl_rans":
+        from visual_memory_benchmark.codecs.hl_latent_codec import compress_latent_hl_rans
+
+        hl_cfg = kwargs.get("cfg")
+        payload, meta = compress_latent_hl_rans(arr, budget_bytes, cfg=hl_cfg)
     else:
         raise ValueError(f"Unknown latent compression mode: {mode!r}; expected one of {SUPPORTED_MODES}")
 
@@ -640,6 +646,12 @@ def decompress_latent_numpy(payload: bytes) -> tuple[np.ndarray, tuple[int, int]
         normed = normed_flat.reshape(c, h, w)
         arr = _destandardize(normed, mu, sigma)
         return arr, (h, w)
+
+    if mode_id == MODE_HL_RANS:
+        from visual_memory_benchmark.codecs.hl_latent_codec import decompress_latent_hl_rans
+
+        arr = decompress_latent_hl_rans(payload)
+        return arr, (int(arr.shape[1]), int(arr.shape[2]))
 
     raise ValueError(f"Unknown latent compression mode id: {mode_id}")
 

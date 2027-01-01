@@ -1,0 +1,133 @@
+{
+  "latent_hl_rans__vs__latent_dct_rans": {
+    "bd_rate_pct": -20.28987690162539,
+    "bd_rate_ci95_low": -28.378773159722616,
+    "bd_rate_ci95_high": -10.93965685314867,
+    "bd_rate_valid_draws": 10000,
+    "bd_quality": 0.021062473762150813,
+    "bd_quality_ci95_low": 0.010040248776661003,
+    "bd_quality_ci95_high": 0.031231714853373525,
+    "bd_quality_valid_draws": 10000,
+    "n_images": 288,
+    "n_resamples": 10000,
+    "valid": true,
+    "anchor": "latent_dct_rans",
+    "budgets": [
+      256,
+      512,
+      1024,
+      2048,
+      4096
+    ],
+    "n_paired": 288,
+    "psnr_bd_rate_pct": {
+      "bd_rate_pct": -25.358768456429825,
+      "overlap_min": 17.618251999409015,
+      "overlap_max": 24.089280632242946,
+      "valid": true,
+      "note": "exact"
+    },
+    "psnr_bd_quality_db": {
+      "bd_quality": 0.6802616325187216,
+      "overlap_min_rate": 255.88194444444454,
+      "overlap_max_rate": 3998.5833333333326,
+      "valid": true
+    },
+    "nocount_bd_quality": {
+      "bd_quality": 0.022724341103260437,
+      "overlap_min_rate": 255.88194444444454,
+      "overlap_max_rate": 3998.5833333333326,
+      "valid": true
+    },
+    "nocount_bd_rate_pct": {
+      "bd_rate_pct": -18.706097783213227,
+      "overlap_min": 0.28525641025641024,
+      "overlap_max": 0.5512820512820513,
+      "valid": true,
+      "note": "monotone_envelope"
+    }
+  },
+  "latent_hl_rans__vs__webp_psnr_fine": {
+    "bd_rate_pct": -24.437200884498267,
+    "bd_rate_ci95_low": -36.80842930303293,
+    "bd_rate_ci95_high": -8.333545221665782,
+    "bd_rate_valid_draws": 10000,
+    "bd_quality": 0.02162892369151309,
+    "bd_quality_ci95_low": 0.0066152282183930405,
+    "bd_quality_ci95_high": 0.037175787961824594,
+    "bd_quality_valid_draws": 10000,
+    "n_images": 288,
+    "n_resamples": 10000,
+    "valid": true,
+    "anchor": "webp_psnr_fine",
+    "budgets": [
+      256,
+      512,
+      1024,
+      2048,
+      4096
+    ],
+    "n_paired": 288,
+    "psnr_bd_rate_pct": {
+      "bd_rate_pct": 95.78492951152111,
+      "overlap_min": 19.71731742856353,
+      "overlap_max": 24.09546139465244,
+      "valid": true,
+      "note": "exact"
+    },
+    "psnr_bd_quality_db": {
+      "bd_quality": -2.2008255314055063,
+      "overlap_min_rate": 255.77430555555551,
+      "overlap_max_rate": 3925.3958333333308,
+      "valid": true
+    },
+    "nocount_bd_quality": {
+      "bd_quality": 0.03465072301886363,
+      "overlap_min_rate": 255.77430555555551,
+      "overlap_max_rate": 3925.3958333333308,
+      "valid": true
+    },
+    "nocount_bd_rate_pct": {
+      "bd_rate_pct": -30.183357801140975,
+      "overlap_min": 0.31303418803418803,
+      "overlap_max": 0.5373931623931624,
+      "valid": true,
+      "note": "monotone_envelope"
+    }
+  },
+  "latent_hl_rans__vs__rvq_rans_k32_v2": {
+    "bd_rate_pct": null,
+    "bd_rate_ci95_low": 583.296185127803,
+    "bd_rate_ci95_high": 2479.7891480928283,
+    "bd_rate_valid_draws": 45,
+    "bd_quality": -0.1659180860564004,
+    "bd_quality_ci95_low": -0.19042921561319506,
+    "bd_quality_ci95_high": -0.14174139218672835,
+    "bd_quality_valid_draws": 10000,
+    "n_images": 288,
+    "n_resamples": 10000,
+    "valid": false,
+    "anchor": "rvq_rans_k32_v2",
+    "budgets": [
+      256,
+      512,
+      1024,
+      2048,
+      4096
+    ],
+    "n_paired": 288,
+    "nocount_bd_quality": {
+      "bd_quality": -0.10137323221235073,
+      "overlap_min_rate": 255.77430555555551,
+      "overlap_max_rate": 1951.354166666666,
+      "valid": true
+    },
+    "nocount_bd_rate_pct": {
+      "bd_rate_pct": 217.12486539385,
+      "overlap_min": 0.5213675213675214,
+      "overlap_max": 0.5480769230769231,
+      "valid": true,
+      "note": "monotone_envelope"
+    }
+  }
+}

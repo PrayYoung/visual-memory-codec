@@ -102,3 +102,4 @@ results/**/*.pt
 results/**/*.pth
 results/**/*.npy
 results/**/*.npz
+results/hl_latent_cache/

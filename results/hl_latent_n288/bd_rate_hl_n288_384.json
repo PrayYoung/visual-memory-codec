@@ -1,0 +1,96 @@
+{
+  "latent_hl_rans_384__vs__latent_dct_rans_384": {
+    "bd_rate_pct": -5.707254149540608,
+    "bd_rate_ci95_low": -17.475950281157303,
+    "bd_rate_ci95_high": 5.231581534119541,
+    "bd_rate_valid_draws": 10000,
+    "bd_quality": 0.007973033330074042,
+    "bd_quality_ci95_low": -0.003474277633029267,
+    "bd_quality_ci95_high": 0.0189871892234904,
+    "bd_quality_valid_draws": 10000,
+    "n_images": 288,
+    "n_resamples": 10000,
+    "valid": true,
+    "anchor": "latent_dct_rans_384",
+    "budgets": [
+      1024,
+      2048,
+      4096,
+      8192
+    ],
+    "n_paired": 288,
+    "psnr_bd_rate_pct": {
+      "bd_rate_pct": -20.6496536229558,
+      "overlap_min": 19.35152532228793,
+      "overlap_max": 24.85227273744206,
+      "valid": true,
+      "note": "exact"
+    },
+    "psnr_bd_quality_db": {
+      "bd_quality": 0.7352705919162723,
+      "overlap_min_rate": 1023.9166666666665,
+      "overlap_max_rate": 8063.447916666669,
+      "valid": true
+    },
+    "nocount_bd_quality": {
+      "bd_quality": 0.01459839610193392,
+      "overlap_min_rate": 1023.9166666666665,
+      "overlap_max_rate": 8063.447916666669,
+      "valid": true
+    },
+    "nocount_bd_rate_pct": {
+      "bd_rate_pct": -11.834962626261747,
+      "overlap_min": 0.39636752136752135,
+      "overlap_max": 0.5982905982905983,
+      "valid": true,
+      "note": "exact"
+    }
+  },
+  "latent_hl_rans_384__vs__webp_psnr_fine_384": {
+    "bd_rate_pct": -38.87158778915739,
+    "bd_rate_ci95_low": -51.65906414300671,
+    "bd_rate_ci95_high": -22.329856408796445,
+    "bd_rate_valid_draws": 10000,
+    "bd_quality": 0.03865266693573327,
+    "bd_quality_ci95_low": 0.022489279242301798,
+    "bd_quality_ci95_high": 0.05462195216174108,
+    "bd_quality_valid_draws": 10000,
+    "n_images": 288,
+    "n_resamples": 10000,
+    "valid": true,
+    "anchor": "webp_psnr_fine_384",
+    "budgets": [
+      1024,
+      2048,
+      4096,
+      8192
+    ],
+    "n_paired": 288,
+    "psnr_bd_rate_pct": {
+      "bd_rate_pct": 89.4523414594929,
+      "overlap_min": 22.19867669559825,
+      "overlap_max": 24.859517892653198,
+      "valid": true,
+      "note": "exact"
+    },
+    "psnr_bd_quality_db": {
+      "bd_quality": -2.2478923879128025,
+      "overlap_min_rate": 1023.9166666666665,
+      "overlap_max_rate": 7836.361111111118,
+      "valid": true
+    },
+    "nocount_bd_quality": {
+      "bd_quality": 0.04926725985892655,
+      "overlap_min_rate": 1023.9166666666665,
+      "overlap_max_rate": 7836.361111111118,
+      "valid": true
+    },
+    "nocount_bd_rate_pct": {
+      "bd_rate_pct": -40.46721788175037,
+      "overlap_min": 0.42414529914529914,
+      "overlap_max": 0.561965811965812,
+      "valid": true,
+      "note": "exact"
+    }
+  }
+}
